@@ -1,0 +1,10 @@
+.build/
+build/
+.swiftpm/
+*.xcodeproj/
+Resources/AppIcon.iconset/
+.DS_Store
+.wrangler/
+# Built binaries: deployed to Cloudflare / attached to releases, not versioned.
+website/Halo.dmg
+website/releases/*.zip
