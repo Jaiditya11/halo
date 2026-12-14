@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Halo</string>
+    <key>CFBundleDisplayName</key><string>Halo</string>
+    <key>CFBundleIdentifier</key><string>app.halo.Halo</string>
+    <key>CFBundleExecutable</key><string>Halo</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <!-- Sparkle self-updates. SITE_URL is replaced at build time from $HALO_SITE_URL (scripts/build-app.sh). -->
+    <key>SUFeedURL</key><string>SITE_URL/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>6P+8+/ypViqIrcaUjwod3of15vnLh6nfoGcXwr21GKM=</string>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUScheduledCheckInterval</key><integer>86400</integer>
+    <key>NSHumanReadableCopyright</key><string>Halo — Your AI, always within reach.</string>
+</dict>
+</plist>
