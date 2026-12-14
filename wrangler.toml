@@ -1,0 +1,14 @@
+# Cloudflare Pages project for ask-halo.com. Deploy from ~/halo:  npx wrangler pages deploy
+name = "halo"
+pages_build_output_dir = "website"
+compatibility_date = "2026-12-01"
+
+# Windows waitlist emails (functions/api/waitlist.js).
+[[kv_namespaces]]
+binding = "WAITLIST"
+id = "a82e838c22904b00919ac9cc3ec66d98"
+
+# Download counts (functions/_middleware.js counts each Halo.dmg download).
+[[kv_namespaces]]
+binding = "STATS"
+id = "1f2ef33a729d4191b214c37723b73518"
