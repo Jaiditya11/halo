@@ -25,6 +25,7 @@ struct ComposerView: View {
                 IconButton(systemName: "gearshape", help: "Settings (⌘,)") { store.toggle(.settings) }
                     .keyboardShortcut(",", modifiers: .command)
                 IconButton(systemName: "plus", help: "Attach files", action: pickFiles)
+                IconButton(systemName: "camera.viewfinder", help: "Screenshot an area", action: takeScreenshot)
 
                 ZStack(alignment: .topLeading) {
                     if draft.isEmpty {
@@ -89,6 +90,16 @@ struct ComposerView: View {
         guard canSend else { return }
         store.send(draft)
         draft = ""
+    }
+
+    private func takeScreenshot() {
+        // No permission pre-check: CGPreflightScreenCaptureAccess stays false until Halo relaunches,
+        // even after the user allows it. If access is really missing, macOS asks on its own.
+        let window = NSApp.windows.first { $0 is FloatingPanel }
+        ScreenshotTaker.captureRegion(hiding: window) { attachment in
+            if let attachment { store.attach([attachment]) }
+            NotificationCenter.default.post(name: .haloFocusComposer, object: nil)
+        }
     }
 
     private func pickFiles() {

@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import SwiftUI
 
 /// Reads the text selected in the app the user was in, through the Accessibility API.
 /// Needs Halo to be allowed under Privacy & Security → Accessibility.
@@ -34,5 +35,110 @@ enum SelectionReader {
               let text = value as? String else { return nil }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : String(trimmed.prefix(20_000))
+    }
+}
+
+/// The system's region screenshot tool (the one behind ⌘⇧4), saved straight into Halo's attachments.
+@MainActor
+enum ScreenshotTaker {
+    /// Hides `window`, lets the user drag a region (Space switches to window mode, Esc cancels),
+    /// then shows the window again. Calls back with nil if cancelled.
+    static func captureRegion(hiding window: NSWindow?, completion: @escaping @MainActor (Attachment?) -> Void) {
+        let destination = AttachmentStager.newURL(for: "Screenshot.png")
+        window?.orderOut(nil)
+        CaptureBorder.show()
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+        process.arguments = ["-i", "-x", destination.path] // interactive, no shutter sound
+        process.terminationHandler = { _ in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    CaptureBorder.hide()
+                    NSApp.activate()
+                    window?.makeKeyAndOrderFront(nil)
+                    let saved = FileManager.default.fileExists(atPath: destination.path)
+                    completion(saved ? Attachment(kind: .image, name: "Screenshot.png", path: destination.path) : nil)
+                }
+            }
+        }
+        // Let the panel disappear before the crosshair appears.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            do { try process.run() } catch {
+                CaptureBorder.hide()
+                window?.makeKeyAndOrderFront(nil)
+                completion(nil)
+            }
+        }
+    }
+}
+
+/// A golden glow around every screen while a screenshot is being taken, so it's clear
+/// Halo is waiting for a selection rather than closed. Click-through and kept out of the capture.
+@MainActor
+enum CaptureBorder {
+    private static var windows: [NSWindow] = []
+
+    static func show() {
+        hide(animated: false)
+        for screen in NSScreen.screens {
+            let window = NSWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
+            window.isOpaque = false
+            window.backgroundColor = .clear
+            window.hasShadow = false
+            window.ignoresMouseEvents = true
+            window.sharingType = .none // not part of the screenshot
+            window.level = .statusBar
+            window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+            window.isReleasedWhenClosed = false
+            let hosting = NSHostingView(rootView: CaptureBorderView(showHint: screen == NSScreen.main))
+            hosting.frame = NSRect(origin: .zero, size: screen.frame.size)
+            window.contentView = hosting
+            window.setFrame(screen.frame, display: false)
+            window.alphaValue = 0
+            window.orderFrontRegardless()
+            NSAnimationContext.runAnimationGroup { $0.duration = 0.15; window.animator().alphaValue = 1 }
+            windows.append(window)
+        }
+    }
+
+    static func hide(animated: Bool = true) {
+        let closing = windows
+        windows = []
+        guard animated else { closing.forEach { $0.orderOut(nil) }; return }
+        NSAnimationContext.runAnimationGroup({ ctx in
+            ctx.duration = 0.15
+            closing.forEach { $0.animator().alphaValue = 0 }
+        }, completionHandler: {
+            MainActor.assumeIsolated { closing.forEach { $0.orderOut(nil) } }
+        })
+    }
+}
+
+private struct CaptureBorderView: View {
+    let showHint: Bool
+    private let gold = Color(red: 0.98, green: 0.80, blue: 0.45)
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Rectangle()
+                .strokeBorder(gold, lineWidth: 4)
+                .shadow(color: gold.opacity(0.9), radius: 10)
+                .shadow(color: gold.opacity(0.5), radius: 24)
+            if showHint {
+                HStack(spacing: 7) {
+                    Image(systemName: "camera.viewfinder").font(.system(size: 12, weight: .semibold))
+                    Text("Halo: drag to capture an area  ·  Space for a window  ·  Esc to cancel")
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(gold))
+                .shadow(color: .black.opacity(0.25), radius: 8, y: 2)
+                .padding(.top, 44)
+            }
+        }
+        .ignoresSafeArea()
     }
 }

@@ -26,5 +26,15 @@ fi
 mkdir -p "$APP/Contents/Frameworks"
 ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 
-codesign --force --deep --sign - "$APP" >/dev/null
+# Sign with a stable identity when there is one, so macOS keeps Screen Recording and
+# Accessibility permissions across rebuilds (ad-hoc signatures change every build).
+# HALO_DEV_IDENTITY overrides; otherwise the first "Apple Development" certificate; else ad-hoc.
+IDENTITY="${HALO_DEV_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development/ {print $2; exit}')}"
+if [[ -n "$IDENTITY" ]]; then
+  codesign --force --deep --sign "$IDENTITY" "$APP" >/dev/null
+  echo "Signed with: $IDENTITY"
+else
+  codesign --force --deep --sign - "$APP" >/dev/null
+  echo "note: no signing identity found, ad-hoc signed (permissions reset on each rebuild)" >&2
+fi
 echo "Built $APP"

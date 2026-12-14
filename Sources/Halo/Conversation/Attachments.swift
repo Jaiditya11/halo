@@ -74,6 +74,9 @@ enum AttachmentStager {
         return .file
     }
 
+    /// A fresh path in the attachments folder (for content written by something else, e.g. screenshots).
+    static func newURL(for name: String) -> URL { uniqueURL(for: name) }
+
     private static func uniqueURL(for name: String) -> URL {
         let safe = name.replacingOccurrences(of: "/", with: "-")
         return directory.appendingPathComponent("\(UUID().uuidString.prefix(8))-\(safe)")
