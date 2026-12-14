@@ -8,11 +8,15 @@ struct ComposerView: View {
     @State private var textHeight: CGFloat = 20
 
     private var canSend: Bool {
-        store.canSend && (!draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !store.pending.isEmpty)
+        store.canSend && (!draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !store.pending.isEmpty
+                          || store.selection != nil)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
+            if let selection = store.selection {
+                SelectionChip(text: selection) { store.selection = nil }
+            }
             if !store.pending.isEmpty {
                 AttachmentStrip(attachments: store.pending, onRemove: store.removePending)
             }
@@ -106,6 +110,41 @@ struct ComposerView: View {
 }
 
 // MARK: Attachment chips
+
+/// The text picked up from the app the user was in.
+struct SelectionChip: View {
+    let text: String
+    var onRemove: (() -> Void)?
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 7) {
+            Image(systemName: "text.quote")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.accent)
+                .padding(.top, 1)
+            Text(text)
+                .font(.system(size: 11.5))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .truncationMode(.tail)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let onRemove {
+                Button(action: onRemove) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .help("Don't send the selected text")
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.surfaceStrong))
+        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.hairline))
+        .help(text.count > 600 ? String(text.prefix(600)) + "…" : text)
+    }
+}
 
 struct AttachmentStrip: View {
     let attachments: [Attachment]

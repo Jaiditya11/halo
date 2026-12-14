@@ -12,6 +12,8 @@ struct ChatMessage: Identifiable, Equatable, Codable {
     var thinking: String?
     /// Files sent with a user message (optional so older saved chats still decode).
     var attachments: [Attachment]?
+    /// Text the user had selected in another app, sent along with this message.
+    var quote: String?
 }
 
 /// Conversation state for the active chat. Lives for the app's lifetime,
@@ -31,6 +33,8 @@ final class ConversationStore: ObservableObject {
     private var alwaysAllowedTools: Set<String> = []
     /// Attachments waiting to be sent with the next message.
     @Published private(set) var pending: [Attachment] = []
+    /// Text selected in the app the user summoned Halo from; sent with the next message.
+    @Published var selection: String?
 
     private let client: AssistantClient
     private let settings: SettingsStore
@@ -90,10 +94,12 @@ final class ConversationStore: ObservableObject {
     func send(_ raw: String) {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         let files = pending
-        guard !text.isEmpty || !files.isEmpty, !isStreaming else { return }
+        let quote = selection
+        guard !text.isEmpty || !files.isEmpty || quote != nil, !isStreaming else { return }
         pending = []
+        selection = nil
 
-        messages.append(ChatMessage(role: .user, text: text, attachments: files.isEmpty ? nil : files))
+        messages.append(ChatMessage(role: .user, text: text, attachments: files.isEmpty ? nil : files, quote: quote))
         let reply = ChatMessage(role: .assistant, text: "", isStreaming: true)
         messages.append(reply)
         let replyID = reply.id
@@ -102,7 +108,7 @@ final class ConversationStore: ObservableObject {
         generation += 1
         let turn = generation
 
-        let prompt = Self.prompt(text: text, files: files)
+        let prompt = Self.prompt(text: text, files: files, quote: quote)
         runTurn(makeRequest(prompt: prompt), prompt: prompt, replyID: replyID, turn: turn, canRetry: sessionID != nil)
     }
 
@@ -185,11 +191,20 @@ final class ConversationStore: ObservableObject {
     }
 
     /// Files are passed by path; Claude Code's Read tool handles images, PDFs and text natively.
-    private static func prompt(text: String, files: [Attachment]) -> String {
-        guard !files.isEmpty else { return text }
-        let list = files.map { "- \($0.name): \($0.path)" }.joined(separator: "\n")
-        let question = text.isEmpty ? "Take a look at the attached file\(files.count == 1 ? "" : "s")." : text
-        return "\(question)\n\n<attachments>\nRead these files before answering:\n\(list)\n</attachments>"
+    private static func prompt(text: String, files: [Attachment], quote: String?) -> String {
+        var question = text
+        if question.isEmpty {
+            question = files.isEmpty ? "Explain the selected text." : "Take a look at the attached file\(files.count == 1 ? "" : "s")."
+        }
+        var prompt = question
+        if let quote {
+            prompt += "\n\n<selected_text>\nText I had selected on screen:\n\(quote)\n</selected_text>"
+        }
+        if !files.isEmpty {
+            let list = files.map { "- \($0.name): \($0.path)" }.joined(separator: "\n")
+            prompt += "\n\n<attachments>\nRead these files before answering:\n\(list)\n</attachments>"
+        }
+        return prompt
     }
 
     // MARK: Pre-starting Claude

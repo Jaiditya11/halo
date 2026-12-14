@@ -51,6 +51,8 @@ final class PanelController {
     }
 
     var isShown: Bool { panel.isVisible && panel.alphaValue > 0 }
+    /// What `toggle()` will do next.
+    var toggleWillHide: Bool { isShown && panel.isKeyWindow }
 
     func toggle() {
         // Visible but behind focus (user clicked another app) → bring it back instead of hiding.

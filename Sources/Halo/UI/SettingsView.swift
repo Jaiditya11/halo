@@ -12,6 +12,7 @@ struct SettingsView: View {
     @State private var pollTask: Task<Void, Never>?
     @State private var customModel = ""
     @State private var confirmClear = false
+    @State private var axTrusted = SelectionReader.isTrusted
 
     var body: some View {
         OverlayPanel(title: "Settings", close: close) {
@@ -72,6 +73,8 @@ struct SettingsView: View {
                     }
                 }
 
+                section("Screen") { screenSection }
+
                 section("Shortcut") {
                     HStack {
                         Text("Show / hide Halo").font(.system(size: 12.5))
@@ -103,11 +106,42 @@ struct SettingsView: View {
                 }
             }
         }
+        .onReceive(Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()) { _ in
+            axTrusted = SelectionReader.isTrusted
+        }
         .onAppear {
             refreshPath()
             refreshAccount()
         }
         .onDisappear { pollTask?.cancel() }
+    }
+
+    // MARK: Screen
+
+    @ViewBuilder
+    private var screenSection: some View {
+        Toggle("Use selected text", isOn: $settings.useSelectedText)
+            .toggleStyle(.switch)
+            .controlSize(.small)
+            .font(.system(size: 12.5))
+        Text("Text you've selected in any app is attached when you open Halo with ⌘⇧Space.")
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        if settings.useSelectedText && !axTrusted {
+            permissionRow("Needs Accessibility access.") {
+                SelectionReader.requestAccess()
+                SelectionReader.openSettings()
+            }
+        }
+    }
+
+    private func permissionRow(_ text: String, open: @escaping () -> Void) -> some View {
+        HStack {
+            Text(text).font(.system(size: 11.5)).foregroundStyle(.orange)
+            Spacer()
+            Button("Open Settings…", action: open).controlSize(.small)
+        }
     }
 
     // MARK: Account

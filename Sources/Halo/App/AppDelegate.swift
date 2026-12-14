@@ -26,12 +26,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.enableLaunchAtLoginOnFirstRun()
 
         let registered = hotKey.register(keyCode: UInt32(kVK_Space), modifiers: UInt32(cmdKey | shiftKey)) { [weak self] in
-            self?.panelController.toggle()
+            guard let self else { return }
+            if !self.panelController.toggleWillHide { self.captureSelection() }
+            self.panelController.toggle()
         }
         if !registered {
             store.systemNotice = "⌘⇧Space is already used by another app. Open Halo from the menu bar."
         }
         panelController.show()
+    }
+
+    /// Picks up the text selected in the app the user is in, before Halo takes focus.
+    private func captureSelection() {
+        guard settings.useSelectedText else { return }
+        guard SelectionReader.isTrusted else {
+            if !settings.didAskForAccessibility {
+                settings.didAskForAccessibility = true
+                SelectionReader.requestAccess()
+            }
+            return
+        }
+        store.selection = SelectionReader.selectedText()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

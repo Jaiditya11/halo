@@ -14,6 +14,12 @@ struct MessageView: View {
                         ForEach(files) { AttachmentChip(attachment: $0) }
                     }
                 }
+                if let quote = message.quote {
+                    HStack {
+                        Spacer(minLength: 60)
+                        SelectionChip(text: quote).frame(maxWidth: 280)
+                    }
+                }
                 if !message.text.isEmpty {
                     HStack {
                         Spacer(minLength: 60)
