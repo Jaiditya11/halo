@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Halo · Your Claude, one shortcut away</title>
+<meta name="description" content="Halo is a floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app and get answers right where you are." />
+<link rel="icon" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/icon.png" />
+<meta name="theme-color" content="#17110D" />
+<!-- Share previews (WhatsApp, iMessage, Slack, X). Absolute URLs are required by WhatsApp and iMessage -->
+<link rel="canonical" href="https://ask-halo.com/" />
+<!-- Lets Google show Halo as an app (name, price, OS) in search results -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Halo","operatingSystem":"macOS 14 or later","applicationCategory":"ProductivityApplication","description":"A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app to ask about what you're looking at.","url":"https://ask-halo.com/","image":"https://ask-halo.com/assets/og.png","downloadUrl":"https://ask-halo.com/Halo.dmg","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<!-- Analytics: Umami (cookieless). data-domains keeps local testing out of the stats. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="41da68eb-db3a-4e65-b3ea-9284a70a9f64" data-domains="ask-halo.com,www.ask-halo.com"></script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Halo" />
+<meta property="og:title" content="Halo · Your Claude, one shortcut away" />
+<meta property="og:description" content="A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app to explain, rewrite or summarize what's in front of you." />
+<meta property="og:url" content="https://ask-halo.com/" />
+<meta property="og:image" content="https://ask-halo.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Halo: a glowing gold ring and Lumi the little angel. Your Claude, one shortcut away." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Halo · Your Claude, one shortcut away" />
+<meta name="twitter:description" content="A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space from any app." />
+<meta name="twitter:image" content="https://ask-halo.com/assets/og.png" />
+<link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top"><span class="ringmark"></span>Halo</a>
+  <div class="links"><a href="#how" data-nav="how">How it works</a><a href="#press" data-nav="press">Shortcut</a><a href="#plan" data-nav="plan">Your plan</a><a href="#story" data-nav="story">Story</a></div>
+  <button class="pausebtn" id="pause" title="Pause the animations" aria-label="Pause the animations">❚❚</button>
+  <a class="btn darkb" href="#download" data-umami-event="cta-click" data-umami-event-where="nav">Download for Mac</a>
+</nav>
+
+<!-- =============== HERO =============== -->
+<header class="hero" id="top">
+  <div class="stars" id="stars"></div>
+  <div class="word" aria-label="Halo">
+    <span class="L" data-t="H">H</span><span class="L" data-t="A">A</span><span class="L" data-t="L">L</span><span class="O"></span>
+  </div>
+
+  <div class="mac">
+    <div class="win" style="width:520px; height:420px;">
+      <div class="bar"><i></i><i></i><i></i><div class="url" id="heroUrl">readmore.news/four-day-week-data</div></div>
+      <div class="article">
+        <div class="t">The four-day week, two years in: what the data actually says</div>
+        <div class="by">By R. Mendes · 18 min read</div>
+        <div class="img"></div>
+        <p>When dozens of companies moved to a 32-hour week, skeptics predicted missed deadlines and frustrated customers. Two years later, the numbers tell a more complicated story.</p>
+      </div>
+    </div>
+    <div class="bloom" id="heroBloom" style="left:80px; top:-180px;"></div>
+    <div class="halo hide" id="heroHalo" style="left:300px; top:-50px; width:320px; height:400px;">
+      <div class="hd"><span class="r"></span>Halo<span class="sp"></span><span class="u">◔ 6%</span><span class="m">Opus</span></div>
+      <div class="bd" id="heroBody"></div>
+      <div class="composer"><div class="in" id="heroIn"><span class="ph">Ask anything…</span></div><div class="send" id="heroSend">↑</div></div>
+    </div>
+    <div class="badge" id="heroBadge"></div>
+  </div>
+
+  <div class="copy">
+    <h1>Press three keys. Your Claude answers right where you are.</h1>
+    <p>Halo floats over any app on your Mac. Paste a link, a screenshot or a confusing paragraph, and it explains, rewrites or sums it up without you switching windows.</p>
+    <a class="btn lightb" href="#download" data-umami-event="cta-click" data-umami-event-where="hero">Download for Mac <span class="arr">→</span></a>
+    <div class="small">macOS 14+ · Runs on your Claude Pro or Max plan</div>
+  </div>
+  <div class="side"><div class="kbd" id="heroKbd"><b>⌘</b><b>⇧</b><b>Space</b></div><p>From any app. No new tab, no new chat, no explaining it all again.</p></div>
+  <div class="scrollcue">Scroll</div>
+</header>
+
+<!-- =============== HOW (pinned, sky changes) =============== -->
+<section class="pin" id="how" data-step="0">
+  <div class="sticky">
+    <div class="stars" id="howStars"></div>
+    <div class="sun"></div>
+    <div class="cloud" style="width:150px; top:16%; animation-duration:55s;"></div>
+    <div class="cloud" style="width:110px; top:30%; animation-duration:70s; animation-delay:-30s;"></div>
+    <div class="hill"></div>
+
+    <div class="how-intro">
+      <div class="intro-txt">
+        <div class="k">Meet Lumi</div>
+        <h2 class="big">This is Lumi.<br/>Lumi has questions.</h2>
+        <p class="body">Every day something doesn't quite make sense. A clause, a tone, a very long read. Scroll on and watch what happens when Lumi presses three keys.</p>
+        <div class="hint"><span class="mouse"></span>Scroll to follow along</div>
+      </div>
+      <div class="intro-art">
+        <span class="ff" style="left:8%; top:30%;"></span><span class="ff" style="left:86%; top:20%; animation-delay:-1.2s"></span><span class="ff" style="left:72%; top:76%; animation-delay:-2.1s"></span><span class="ff" style="left:20%; top:70%; animation-delay:-.6s"></span>
+        <div class="paper" style="left:6%; top:12%; --r:-12deg;"></div>
+        <div class="paper" style="right:4%; top:44%; --r:9deg; animation-delay:-2s;"></div>
+        <div class="qb" style="left:2%; top:44%;">what does clause 11 mean?</div>
+        <div class="qb" style="right:2%; top:8%; animation-delay:-1.4s;">is this too blunt?</div>
+        <div class="qb" style="right:14%; top:70%; animation-delay:-2.6s;">tl;dr?</div>
+        <div class="bigcloud"></div>
+        <div class="pip intro-pip" data-pip data-face="confused" data-arms="think" data-halo="off"></div>
+      </div>
+    </div>
+
+    <div class="how-main">
+      <div class="dstage" aria-hidden="true">
+        <div class="ctx" data-ctx="0">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><div class="ttl">Lease_Agreement.pdf</div></div>
+            <div class="lease"><div class="pg">
+              <h4>RESIDENTIAL LEASE AGREEMENT</h4>
+              <div class="lsec">10. USE OF PREMISES</div>
+              <p>The Premises shall be used and occupied by Tenant exclusively as a private single-family residence, and no part of the Premises shall be used for any business, profession or trade.</p>
+              <div class="lsec">11. ASSIGNMENT AND SUBLETTING</div>
+              <p><span class="hl" id="clause">Tenant shall not assign this Agreement nor sublet the Premises or any part thereof without the prior written consent of Landlord, and any such purported assignment or subletting shall constitute a material breach entitling Landlord to terminate this tenancy upon thirty (30) days' written notice.</span></p>
+              <div class="lsec">12. HOLD HARMLESS</div>
+              <p>Tenant shall indemnify and hold Landlord harmless from any and all claims arising from Tenant's use of the Premises.</p>
+            </div></div>
+          </div>
+        </div>
+        <div class="ctx off" data-ctx="1">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><div class="ttl">Team chat</div></div>
+            <div class="chat">
+              <div class="side"><div style="font-weight:700;color:#fff;padding-bottom:8px;">Acme Studio</div><div># general</div><div class="on"># launch</div><div># design</div></div>
+              <div class="main"><div class="ch"># launch</div>
+                <div class="msgs" id="msgs">
+                  <div class="msg"><div class="av" style="background:#2E7D6B">D</div><div><div class="nm">Dev</div>Pushed the new checkout flow to staging 🚀</div></div>
+                  <div class="msg"><div class="av" style="background:#C2410C">M</div><div><div class="nm">Maya</div>Totals are off by one cent again on the order summary 😬</div></div>
+                </div>
+                <div class="box" id="draft"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctx off" data-ctx="2">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url" id="demoUrl">readmore.news/four-day-week-data</div></div>
+            <div class="article">
+              <div class="t">The four-day week, two years in: what the data actually says</div>
+              <div class="by">By R. Mendes · 18 min read</div>
+              <div class="img"></div>
+              <p>When dozens of companies moved to a 32-hour week, skeptics predicted missed deadlines and frustrated customers. Two years and thousands of employees later, the numbers tell a more complicated story.</p>
+            </div>
+          </div>
+        </div>
+        <div class="halo" id="demoHalo">
+          <div class="hd"><span class="r"></span>Halo<span class="sp"></span><span class="u">◔ 6%</span><span class="m">Opus</span></div>
+          <div class="bd" id="demoBody"></div>
+          <div class="composer"><div class="in" id="demoIn"><span class="ph">Ask anything…</span></div><div class="send" id="demoSend">↑</div></div>
+        </div>
+      </div>
+      <div class="txt">
+        <div class="swap" id="howTxt">
+          <div class="k" id="howK">01 · Explain</div>
+          <h2 id="howH">Explain</h2>
+          <p class="body" id="howP">Highlight the confusing part of anything, a lease, a contract, a terms page, and ask what it means for you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-pip"><div class="speech tr" id="howSay">Hmm…</div><div class="pip" id="howPip" data-pip data-face="confused" data-arms="think"></div></div>
+    <div class="tabbar"><div data-tab="1"><span class="ic">❝</span>Explain</div><div data-tab="2"><span class="ic">✎</span>Rewrite</div><div data-tab="3"><span class="ic">≡</span>Summarize</div></div>
+  </div>
+</section>
+
+<!-- =============== PRESS =============== -->
+<section class="sec" id="press">
+  <div class="wrap press">
+    <h2 class="big split">Press three keys. Halo shows up wherever you are.</h2>
+    <div class="slab rv">
+      <div class="speech tr" id="slabSay">⌘⇧Space. I'm here.</div>
+      <div class="pip" data-pip data-face="joy" data-arms="up" data-halo="on"></div>
+      <div class="lbl" id="slabLbl">Press</div>
+      <div class="keys" id="slabKeys"><b>⌘</b><b>⇧</b><b>Space</b></div>
+      <div class="out" id="slabOut"></div>
+      <div class="fab"><span></span></div>
+    </div>
+  </div>
+</section>
+<hr class="sep wrap" />
+
+<!-- ways in -->
+<section class="sec" style="padding-top:110px;">
+  <div class="wrap">
+    <p class="mid split" style="max-width:900px; margin:0;">You don't even need to open it.</p>
+    <div class="ways" style="margin-top:50px;">
+      <div class="menubar rv">
+        <div class="mb"><span>Wi-Fi</span><span class="r"></span><span>Thu 9:41</span></div>
+        <div class="dd"><div class="on">Show Halo <span>⌘⇧Space</span></div><div>New Chat <span>⌘N</span></div><div>History <span>⌘Y</span></div><div>Settings… <span>⌘,</span></div></div>
+        <div class="pip" data-pip data-face="happy" data-arms="point" style="position:absolute; width:110px; left:30px; bottom:20px;"></div>
+      </div>
+      <div class="waygrid">
+        <div class="rv"><div class="ic">⌘</div><h4>The shortcut</h4><p>⌘⇧Space from any app, any Space, even full-screen.</p></div>
+        <div class="rv d1"><div class="ic">◯</div><h4>Menu bar</h4><p>One click on the little gold ring at the top of your screen.</p></div>
+        <div class="rv d2"><div class="ic">⎘</div><h4>Paste</h4><p>⌘V a link, text or a screenshot straight into the chat.</p></div>
+        <div class="rv"><div class="ic">⇣</div><h4>Drag & drop</h4><p>Drop PDFs, images and files onto the window.</p></div>
+        <div class="rv d1"><div class="ic">⎋</div><h4>Esc to vanish</h4><p>Hide it and land right back where you were.</p></div>
+        <div class="rv d2"><div class="ic">☼</div><h4>Ready at login</h4><p>Starts with your Mac, warmed up before you need it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- paste anything -->
+<section class="sec" style="padding-top:40px;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6vw; align-items:end;">
+      <h2 class="big split">Paste in anything. Get back what you need.</h2>
+      <p class="body rv">Links, screenshots, PDFs, a long email thread. Whatever's in front of you goes in, and a plain answer comes out.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="src"><div class="from">Safari · a link</div><div class="tx">readmore.news/four-day-week-data</div></div><svg viewBox="0 0 120 20"><path d="M2 10 C40 2, 80 18, 112 10 M104 4 L112 10 L104 16"/></svg><div class="res"><div class="ic">≡</div><div><div class="h">3 key points</div><div class="s">Summary · 18-minute read in 10 seconds</div></div></div></div>
+      <div class="row"><div class="src"><div class="from">Screenshot · a chart</div><div class="tx">Signups dashboard, last 16 days 📉</div></div><svg viewBox="0 0 120 20"><path d="M2 10 C40 2, 80 18, 112 10 M104 4 L112 10 L104 16"/></svg><div class="res"><div class="ic">◉</div><div><div class="h">Signups fell 40% after Mar 14</div><div class="s">Explained · likely the new pricing page</div></div></div></div>
+      <div class="row"><div class="src"><div class="from">Preview · a PDF</div><div class="tx">Lease_Agreement.pdf, clause 11</div></div><svg viewBox="0 0 120 20"><path d="M2 10 C40 2, 80 18, 112 10 M104 4 L112 10 L104 16"/></svg><div class="res"><div class="ic">❝</div><div><div class="h">You can't sublet without written OK</div><div class="s">In plain English</div></div></div></div>
+      <div class="row"><div class="src"><div class="from">Team chat · your draft</div><div class="tx">"this is wrong again. fix it before the demo."</div></div><svg viewBox="0 0 120 20"><path d="M2 10 C40 2, 80 18, 112 10 M104 4 L112 10 L104 16"/></svg><div class="res"><div class="ic">✎</div><div><div class="h">A friendlier version, ready to paste</div><div class="s">Rewritten · same message, kinder tone</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- feature pairs -->
+<section class="sec" style="padding-top:40px;">
+  <div class="wrap">
+    <h2 class="big split">It does more than talk.</h2>
+    <div class="pairs">
+      <div class="pair rv">
+        <div class="mini"><div class="hd"><span class="r"></span>Halo</div>
+          <div style="opacity:.75">Here's a one-page site for your bakery.</div>
+          <div class="perm"><div class="t">Create bakery.html on your Desktop?</div><div class="d">~/Desktop/bakery.html</div><div class="bs"><span>Deny</span><span>Always</span><span class="al">Allow</span></div></div>
+          <div class="filedrop"><i></i>bakery.html</div>
+        </div>
+        <div><h3>Writes files, with your OK.</h3><p>Ask for a page, a script or notes and Halo can save it to your Mac. Read only, ask first, or auto: you decide how much it may do.</p></div>
+      </div>
+      <div class="pair rv d1">
+        <div class="mini"><div class="hd"><span class="r"></span>Plan usage</div>
+          <div class="ringbig"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.1)" stroke-width="9" fill="none"/><circle class="p" cx="60" cy="60" r="52" stroke="#F5C04E" stroke-width="9" fill="none" stroke-linecap="round"/></svg><b>34%</b></div>
+          <div class="ubar"><div class="l"><span>5-hour limit</span><span>34%</span></div><div class="tr"><i style="--w:34%"></i></div></div>
+          <div class="ubar"><div class="l"><span>Weekly limit</span><span>12%</span></div><div class="tr"><i style="--w:12%"></i></div></div>
+        </div>
+        <div><h3>Knows your limits.</h3><p>A little ring shows how much of your Claude plan you've used, and warns you before you hit the wall.</p></div>
+      </div>
+      <div class="pair rv">
+        <div class="mini"><div class="hd"><span class="r"></span>Halo</div>
+          <div style="color:var(--gold); margin-bottom:8px;">✦ Thinking</div>
+          <div class="think"><div>Reading the clause about subletting…</div><div>Key part: needs written consent.</div><div>Explain the 30-day consequence simply.</div></div>
+        </div>
+        <div><h3>Thinks out loud.</h3><p>Watch Claude's reasoning stream in live, then tuck it away once the answer lands.</p></div>
+      </div>
+      <div class="pair rv d1">
+        <div class="mini"><div class="hd"><span class="r"></span>History</div>
+          <div class="hist"><div>Lease clause 11 <span>now</span></div><div>Polite reply to Maya <span>2h</span></div><div>4-day week summary <span>Tue</span></div><div>Bakery landing page <span>Mon</span></div><div>Fix my CSS grid <span>Dec 2</span></div></div>
+        </div>
+        <div><h3>Remembers your chats.</h3><p>Every conversation stays on your Mac. Search it, open it, and carry on where you left off.</p></div>
+      </div>
+    </div>
+
+    <div class="vidcard rv">
+      <div><h2 class="mid">See it in under a minute.</h2><p class="body" style="margin-top:16px;">Three everyday questions, answered without leaving the app you're in.</p>
+        <button class="btn darkb" id="playVid" data-umami-event="video-play" data-umami-event-where="features" style="margin-top:22px;">▶ Play the video</button></div>
+      <div class="thumb" id="thumb" style="background-image:url(assets/demo-poster.jpg)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== YOUR PLAN (dark) =============== -->
+<section class="sec dark" id="plan">
+  <div class="wrap">
+    <div class="plan">
+      <div>
+        <h2 class="big split">It runs on the Claude you already pay for.</h2>
+        <p class="body rv d1" style="margin-top:24px;">Halo doesn't sell you AI. Sign in once with your Claude account and it uses your existing Pro or Max plan through Claude Code. No API keys. No second bill.</p>
+      </div>
+      <div class="signin rv d1">
+        <div class="pip" data-pip data-face="happy" data-arms="wave" id="signPip"></div>
+        <div class="lab">CLAUDE ACCOUNT</div>
+        <div class="card" id="signCard">
+          <div class="st"><i></i><span id="signSt">Not signed in</span></div>
+          <div class="meta" id="signMeta">Halo runs on your own Claude plan.</div>
+          <span class="b" id="signBtn">Log in with Claude…</span>
+        </div>
+        <div style="margin-top:18px;">
+          <div class="ubar"><div class="l"><span>5-hour limit</span><span id="u1">–</span></div><div class="tr"><i id="u1b" style="width:0"></i></div></div>
+          <div class="ubar"><div class="l"><span>Weekly limit</span><span id="u2">–</span></div><div class="tr"><i id="u2b" style="width:0"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="rv"><div class="n">1</div><p>shortcut, from any app on your Mac</p></div>
+      <div class="rv d1"><div class="n">0</div><p>tabs to open, chats to start or context to re-explain</p></div>
+      <div class="rv d2"><div class="n">0</div><p>API keys. It signs in with your Claude account</p></div>
+      <div class="rv d3"><div class="n">3</div><p>models one click away: Opus, Sonnet and Haiku</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== STORY (pinned chapters) =============== -->
+<section class="sec strip" id="story">
+  <div class="wrap">
+    <div class="strip-head">
+      <h2 class="big split">A tiny story about little questions.</h2>
+      <p class="body rv d1">Lumi reads a lot. Most of it makes sense. Some of it really doesn't.</p>
+    </div>
+    <div class="frames">
+      <div class="track"><i></i></div>
+      <div class="frame rv" style="--s1:#CFE5EE; --s2:#F5EEDF; --hl:#A9BE84;">
+        <div class="scene">
+          <div class="sunf"></div><div class="hillf"></div>
+          <span class="qb s" style="left:8%; top:12%;">what does clause 11 mean?</span>
+          <span class="qb s" style="right:6%; top:30%; animation-delay:-1.4s;">too blunt?</span>
+          <span class="qb s" style="left:12%; top:44%; animation-delay:-2.4s;">tl;dr?</span>
+          <div class="pip fp" data-pip data-face="confused" data-arms="think" data-halo="off"></div>
+        </div>
+        <div class="cap"><span class="num">1</span><h3>Little questions pile up.</h3><p>A clause, a tone, a very long read.</p></div>
+      </div>
+      <div class="frame rv d1" style="--s1:#F9D9BD; --s2:#F1B48E; --hl:#D98E5E;">
+        <div class="scene">
+          <div class="hillf"></div>
+          <div class="tabsf"><i></i><i></i><i></i></div>
+          <div class="pip fp" data-pip data-face="sad" data-arms="down" data-halo="off"></div>
+        </div>
+        <div class="cap"><span class="num">2</span><h3>So Lumi opens another app.</h3><p>New tab, new chat, paste, explain it all again. The thought is gone.</p></div>
+      </div>
+      <div class="frame rv d2 night" style="--s1:#3E2C4A; --s2:#B4705E; --hl:#5A3734;">
+        <div class="scene">
+          <div class="moonf"></div><div class="hillf"></div>
+          <div class="keysf"><b>⌘</b><b>⇧</b><b>Space</b></div>
+          <div class="pip fp" data-pip data-face="wow" data-arms="point" data-halo="off"></div>
+        </div>
+        <div class="cap"><span class="num">3</span><h3>Then: three keys.</h3><p>From any app. Nothing else to open.</p></div>
+      </div>
+      <div class="frame rv d3 night" style="--s1:#1D1511; --s2:#3A2A1C; --hl:#2A1D15;">
+        <div class="scene">
+          <div class="glowf"></div><div class="hillf"></div>
+          <div class="halo mini-ans"><div class="hd"><span class="r"></span>Halo</div><div class="bd"><div class="ans"><b>In short:</b> you can't sublet without written OK.</div></div></div>
+          <div class="pip fp" id="stripLast" data-pip data-face="joy" data-arms="up" data-halo="off"></div>
+        </div>
+        <div class="cap"><span class="num">4</span><h3>And the halo lights up.</h3><p>Your Claude answers right where the question was.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== FINAL =============== -->
+<section class="final" id="download">
+  <div class="pip rv" data-pip data-face="joy" data-arms="up" data-halo="on"></div>
+  <h2 class="split">Little questions,<br/>answered where you are.</h2>
+  <p class="body rv d1">Halo is a native Mac app. Download it, sign in with your Claude account, and press ⌘⇧Space.</p>
+  <div class="ctas rv d2">
+    <a class="btn darkb" href="Halo.dmg" download id="dlBtn" data-umami-event="download-mac">Download for Mac <span class="arr">→</span></a>
+    <button class="btn" style="background:#fff;" id="playVid2" data-umami-event="video-play" data-umami-event-where="download">▶ Watch the video</button>
+  </div>
+  <p class="small rv d2" style="margin-top:16px;">Free during early access · macOS 14+ · <a href="#install" style="text-decoration:underline;">First-time setup ↓</a></p>
+  <p class="join-or rv d2">On Windows? Leave your email and we'll write once, when Halo for Windows is ready.</p>
+  <form class="waitlist rv d2" id="waitlist" novalidate>
+    <label class="sr-only" for="wl-email">Your email</label>
+    <input id="wl-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required />
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit">Email me</button>
+    <p class="wl-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="trust rv d3"><span>Runs on your Claude plan</span><span>Chats stay on your Mac</span><span>Writes files only with your OK</span></div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="k rv">Early access · first-time setup</div>
+    <h2 class="big split">Opening Halo the first time.</h2>
+    <p class="body rv d1">Halo is in early testing and isn't notarized by Apple yet, so macOS asks you to confirm it once. It takes about thirty seconds, and you'll never see it again.</p>
+
+    <div class="before rv">
+      <div class="bi">◎</div>
+      <div class="bt"><b>Before you start:</b> Halo runs on your own Claude Pro or Max plan through Claude Code. Install it, then run <code>claude</code> once in Terminal to sign in.</div>
+      <button class="cmd" data-umami-event="copy-command" data-umami-event-which="install-claude-code" data-copy="npm install -g @anthropic-ai/claude-code"><code>npm install -g @anthropic-ai/claude-code</code><span class="cp">Copy</span></button>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="viz v1"><div class="dmgwin"><div class="ic app"><span></span></div><div class="ar">→</div><div class="ic folder"></div><div class="lb"><span>Halo</span><span>Applications</span></div></div></div>
+        <div class="n">1</div><h3>Drag Halo into Applications</h3>
+        <p>Open <b>Halo.dmg</b> from your Downloads and drag the gold ring onto the Applications folder.</p>
+      </div>
+      <div class="step rv d1">
+        <div class="viz v2"><div class="alert"><div class="ai"><span></span></div><b>“Halo” Not Opened</b><small>Apple could not verify “Halo” is free of malware…</small><div class="ab"><span>Move to Trash</span><span class="hot">Done</span></div></div></div>
+        <div class="n">2</div><h3>Open it, then click Done</h3>
+        <p>macOS shows this warning the first time. That's expected for apps in early testing. Click <b>Done</b>, not Move to Trash.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="viz v3"><div class="settings"><div class="sb"><i></i><i></i><i class="on"></i><i></i></div><div class="sm"><b>Privacy &amp; Security</b><div class="row"><small>“Halo” was blocked to protect your Mac.</small><span class="hot">Open Anyway</span></div></div></div></div>
+        <div class="n">3</div><h3>Click Open Anyway</h3>
+        <p>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b>, and confirm with your password.</p>
+      </div>
+    </div>
+
+    <div class="alt rv">
+      <span>Comfortable with Terminal? This does steps 2 and 3 in one go:</span>
+      <button class="cmd" data-umami-event="copy-command" data-umami-event-which="xattr" data-copy="xattr -dr com.apple.quarantine /Applications/Halo.app"><code>xattr -dr com.apple.quarantine /Applications/Halo.app</code><span class="cp">Copy</span></button>
+    </div>
+    <p class="done rv">Then press <span class="kbd2"><b>⌘</b><b>⇧</b><b>Space</b></span> from any app. Halo appears with your Claude.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><div style="display:flex;align-items:center;gap:10px;"><span class="ringmark" style="width:16px;height:16px;border-width:2.5px;"></span>Halo · macOS 14 or later</div><div>Halo is an independent app and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</div></div></footer>
+
+<div class="modal" id="modal"><button class="x" id="closeVid" aria-label="Close">×</button><video id="vid" src="assets/halo-demo.mp4" controls playsinline preload="none"></video></div>
+
+<script src="app.js"></script>
+</body>
+</html>

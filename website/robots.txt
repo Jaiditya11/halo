@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /releases/
+
+Sitemap: https://ask-halo.com/sitemap.xml

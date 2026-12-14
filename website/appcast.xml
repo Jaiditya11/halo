@@ -1,0 +1,17 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Halo</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Sat, 12 Dec 2026 16:11:52 +0530</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>The first early-access build of Halo.</p>
+]]></description>
+            <enclosure url="https://ask-halo.com/releases/Halo-0.1.0.zip" length="2723839" type="application/octet-stream" sparkle:edSignature="FVwlRfenxqajNDSyQJqQlYaQ5m5rDD0zzTAvxwnByeQ1NUwYE2gUA220wXQ+Y03Gg6+1IeGU8oZ0X9R4I2QsDw=="/>
+        </item>
+    </channel>
+</rss>
