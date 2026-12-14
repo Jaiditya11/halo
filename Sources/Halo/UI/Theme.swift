@@ -11,6 +11,10 @@ enum Theme {
             ? NSColor(red: 0.98, green: 0.80, blue: 0.45, alpha: 1)
             : NSColor(red: 0.78, green: 0.53, blue: 0.08, alpha: 1)
     }
+    /// AppKit form of `surfaceStrong` (inline code background).
+    static let surfaceStrongNSColor = NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(white: 1, alpha: 0.09) : NSColor(white: 0, alpha: 0.07)
+    }
     static let surface = adaptive(dark: NSColor(white: 1, alpha: 0.06), light: NSColor(white: 0, alpha: 0.045))
     static let surfaceStrong = adaptive(dark: NSColor(white: 1, alpha: 0.09), light: NSColor(white: 0, alpha: 0.07))
     static let hairline = adaptive(dark: NSColor(white: 1, alpha: 0.08), light: NSColor(white: 0, alpha: 0.09))

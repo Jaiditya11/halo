@@ -164,50 +164,54 @@ struct MarkdownView: View {
     /// Stable prefix (the message id) so code blocks keep their external window across updates.
     var idPrefix: String = ""
 
-    var body: some View {
-        let blocks = MarkdownParser.parse(text)
-        VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
-                blockView(block, index: index)
+    /// Consecutive text blocks share one selectable text view; code, tables and rules stand alone.
+    private enum Segment {
+        case text([MarkdownBlock])
+        case block(MarkdownBlock, index: Int)
+    }
+
+    private static func segments(_ blocks: [MarkdownBlock]) -> [Segment] {
+        var out: [Segment] = []
+        var run: [MarkdownBlock] = []
+        for (index, block) in blocks.enumerated() {
+            switch block {
+            case .code, .table, .rule:
+                if !run.isEmpty { out.append(.text(run)); run = [] }
+                out.append(.block(block, index: index))
+            default:
+                run.append(block)
             }
         }
-        .textSelection(.enabled)
+        if !run.isEmpty { out.append(.text(run)) }
+        return out
+    }
+
+    var body: some View {
+        let segments = Self.segments(MarkdownParser.parse(text))
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
+                switch segment {
+                case .text(let blocks):
+                    RichTextView(text: RichTextBuilder.build(blocks))
+                case .block(let block, let index):
+                    blockView(block, index: index)
+                }
+            }
+        }
     }
 
     @ViewBuilder
     private func blockView(_ block: MarkdownBlock, index: Int) -> some View {
         switch block {
-        case .heading(let level, let text):
-            InlineText(text)
-                .font(.system(size: [0, 18, 16, 14.5, 13.5, 13.5, 13.5][level], weight: .semibold))
-                .padding(.top, level <= 2 ? 4 : 2)
-        case .paragraph(let text):
-            InlineText(text).font(.system(size: 13.5)).lineSpacing(3)
         case .code(let language, let code, let closed):
             CodeBlockView(language: language, code: code, key: "\(idPrefix)#\(index)", isLive: !closed)
-        case .list(let items):
-            VStack(alignment: .leading, spacing: 5) {
-                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                    HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        Text(item.marker)
-                            .foregroundStyle(.secondary)
-                            .frame(minWidth: 12, alignment: .trailing)
-                        InlineText(item.text).lineSpacing(3)
-                    }
-                    .font(.system(size: 13.5))
-                    .padding(.leading, CGFloat(item.depth) * 16)
-                }
-            }
-        case .quote(let text):
-            HStack(spacing: 10) {
-                RoundedRectangle(cornerRadius: 1).fill(Theme.accent.opacity(0.6)).frame(width: 2)
-                InlineText(text).font(.system(size: 13.5)).foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
         case .table(let header, let rows):
-            TableView(header: header, rows: rows)
+            TableView(header: header, rows: rows).textSelection(.enabled)
         case .rule:
             Divider().opacity(0.5)
+        default:
+            EmptyView()
         }
     }
 }
