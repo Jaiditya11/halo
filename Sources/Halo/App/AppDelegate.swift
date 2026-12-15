@@ -36,17 +36,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panelController.show()
     }
 
+    private var askedForAccessibilityThisLaunch = false
+
     /// Picks up the text selected in the app the user is in, before Halo takes focus.
     private func captureSelection() {
         guard settings.useSelectedText else { return }
         guard SelectionReader.isTrusted else {
-            if !settings.didAskForAccessibility {
-                settings.didAskForAccessibility = true
+            // Once per launch, ask macOS (this also puts Halo in the Accessibility list).
+            if !askedForAccessibilityThisLaunch {
+                askedForAccessibilityThisLaunch = true
                 SelectionReader.requestAccess()
+            } else {
+                store.systemNotice = "To pick up selected text, turn Halo on in System Settings → Privacy & Security → Accessibility (or switch it off in Halo's Settings → Screen)."
             }
             return
         }
-        store.selection = SelectionReader.selectedText()
+        store.selection = SelectionReader.selectedText() ?? SelectionReader.selectedTextViaCopy()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

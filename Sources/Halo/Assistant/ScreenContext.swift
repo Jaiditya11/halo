@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import Carbon.HIToolbox
 import SwiftUI
 
 /// Reads the text selected in the app the user was in, through the Accessibility API.
@@ -33,8 +34,55 @@ enum SelectionReader {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(element, kAXSelectedTextAttribute as CFString, &value) == .success,
               let text = value as? String else { return nil }
+        return clean(text)
+    }
+
+    /// Fallback for apps that don't expose their selection (Warp, VS Code, Slack…): press ⌘C in the
+    /// frontmost app, read the clipboard, then put the user's clipboard back. Nil if nothing was copied.
+    static func selectedTextViaCopy() -> String? {
+        guard isTrusted, let app = NSWorkspace.shared.frontmostApplication,
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return nil }
+        let pasteboard = NSPasteboard.general
+        let saved = snapshot(pasteboard)
+        let before = pasteboard.changeCount
+
+        // Explicit flags: the user is still holding ⌘⇧ from the shortcut, and ⌘⇧C means something else.
+        let source = CGEventSource(stateID: .privateState)
+        for down in [true, false] {
+            let event = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ANSI_C), keyDown: down)
+            event?.flags = .maskCommand
+            event?.postToPid(app.processIdentifier)
+        }
+
+        let deadline = Date().addingTimeInterval(0.3)
+        while pasteboard.changeCount == before && Date() < deadline { usleep(10_000) }
+        guard pasteboard.changeCount != before else { return nil } // nothing selected
+        let text = pasteboard.string(forType: .string)
+        restore(saved, to: pasteboard)
+        return text.flatMap(clean)
+    }
+
+    private static func clean(_ text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : String(trimmed.prefix(20_000))
+    }
+
+    private static func snapshot(_ pasteboard: NSPasteboard) -> [[NSPasteboard.PasteboardType: Data]] {
+        (pasteboard.pasteboardItems ?? []).map { item in
+            var types: [NSPasteboard.PasteboardType: Data] = [:]
+            for type in item.types { if let data = item.data(forType: type) { types[type] = data } }
+            return types
+        }
+    }
+
+    private static func restore(_ items: [[NSPasteboard.PasteboardType: Data]], to pasteboard: NSPasteboard) {
+        pasteboard.clearContents()
+        guard !items.isEmpty else { return }
+        pasteboard.writeObjects(items.map { types in
+            let item = NSPasteboardItem()
+            for (type, data) in types { item.setData(data, forType: type) }
+            return item
+        })
     }
 }
 

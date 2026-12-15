@@ -38,11 +38,6 @@ final class SettingsStore: ObservableObject {
     @Published var useSelectedText: Bool {
         didSet { defaults.set(useSelectedText, forKey: Keys.useSelectedText) }
     }
-    /// The Accessibility prompt is shown once automatically; after that it's in Settings.
-    var didAskForAccessibility: Bool {
-        get { defaults.bool(forKey: Keys.didAskForAccessibility) }
-        set { defaults.set(newValue, forKey: Keys.didAskForAccessibility) }
-    }
 
     /// Turns launch-at-login on the first time Halo runs; after that the user's choice stands.
     func enableLaunchAtLoginOnFirstRun() {
@@ -64,7 +59,6 @@ final class SettingsStore: ObservableObject {
         static let permissionMode = "permissionMode"
         static let didSetUpLoginItem = "didSetUpLoginItem"
         static let useSelectedText = "useSelectedText"
-        static let didAskForAccessibility = "didAskForAccessibility"
     }
 
     init() {
