@@ -3,6 +3,20 @@
     <channel>
         <title>Halo</title>
         <item>
+            <title>0.2.0</title>
+            <pubDate>Mon, 14 Dec 2026 13:30:42 +0530</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Pick up selected text with ⌘⇧Space, snap any part of your screen, and select across a whole reply.</p>
+]]></description>
+            <enclosure url="https://ask-halo.com/releases/Halo-0.2.0.zip" length="2797167" type="application/octet-stream" sparkle:edSignature="hQ7WGFjeHhiWWDJw7jQXv9YRnm6FK05LOBeLbxLN70EZiUcelNB5uflEckjUAy/ooaPR0wkDCBMhbBIxU4adCw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://ask-halo.com/releases/Halo2-1.delta" sparkle:deltaFrom="1" length="201298" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976240" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="b+cggm5IrH1F9KYhDQteQkkzYVtGVxxNLsUNV5JF5orK1booDjoba0owCqPReRzgSp9pyViFAr/ZN+fSbJlTDQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.1.0</title>
             <pubDate>Sat, 12 Dec 2026 16:11:52 +0530</pubDate>
             <sparkle:version>1</sparkle:version>
