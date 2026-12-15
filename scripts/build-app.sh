@@ -28,8 +28,13 @@ ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 
 # Sign with a stable identity when there is one, so macOS keeps Screen Recording and
 # Accessibility permissions across rebuilds (ad-hoc signatures change every build).
-# HALO_DEV_IDENTITY overrides; otherwise the first "Apple Development" certificate; else ad-hoc.
-IDENTITY="${HALO_DEV_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development/ {print $2; exit}')}"
+# HALO_DEV_IDENTITY overrides; otherwise the personal Apple Development certificate (by SHA-1,
+# never a company team's) if it's in the keychain; else ad-hoc.
+PERSONAL_CERT="D531CD53458687861838293D1576FE2BB26BE2A9"
+if [[ -z "${HALO_DEV_IDENTITY:-}" ]] && security find-identity -v -p codesigning 2>/dev/null | grep -q "$PERSONAL_CERT"; then
+  HALO_DEV_IDENTITY="$PERSONAL_CERT"
+fi
+IDENTITY="${HALO_DEV_IDENTITY:-}"
 if [[ -n "$IDENTITY" ]]; then
   codesign --force --deep --sign "$IDENTITY" "$APP" >/dev/null
   echo "Signed with: $IDENTITY"
