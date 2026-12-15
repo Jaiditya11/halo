@@ -122,6 +122,7 @@ final class ConversationStore: ObservableObject {
                     case .session(let id): self.sessionID = id
                     case .textDelta(let delta): self.enqueue(delta, into: replyID)
                     case .thinkingDelta(let delta): self.enqueue(thinking: delta, into: replyID)
+                    case .demoteText(let note): self.demote(note, in: replyID)
                     case .activity(let label): self.activity = label
                     case .permissionRequest(let prompt): self.receive(prompt)
                     case .permissionCancelled(let id): self.permissionQueue.removeAll { $0.id == id }
@@ -343,6 +344,19 @@ final class ConversationStore: ObservableObject {
     private func enqueue(thinking delta: String, into id: UUID) {
         pendingThinking += delta
         scheduleFlush(into: id)
+    }
+
+    /// Moves a pre-tool note from the end of the answer into the reasoning.
+    private func demote(_ note: String, in id: UUID) {
+        flush(into: id)
+        update(id) { message in
+            guard message.text.hasSuffix(note) else { return }
+            message.text = String(message.text.dropLast(note.count))
+            while message.text.hasSuffix("\n") { message.text.removeLast() }
+            let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+            let thinking = message.thinking ?? ""
+            message.thinking = thinking.isEmpty ? trimmed : thinking + "\n\n" + trimmed
+        }
     }
 
     private func scheduleFlush(into id: UUID) {

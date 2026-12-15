@@ -18,6 +18,9 @@ enum AssistantEvent {
     case textDelta(String)
     /// Summarised reasoning, streamed before (and between) answer text.
     case thinkingDelta(String)
+    /// Text already streamed as answer turned out to be a note before a tool call
+    /// ("Let me check that."): move it from the answer to the reasoning.
+    case demoteText(String)
     /// Short activity label ("Thinking…", "Reading file…"); nil clears it.
     case activity(String?)
     /// Claude wants to use a tool that needs the user's approval.

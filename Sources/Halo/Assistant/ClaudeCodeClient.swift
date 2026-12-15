@@ -274,6 +274,11 @@ struct StreamParser {
     /// Token count of the latest API request in this turn (grows with each tool round-trip).
     private var lastRequestTokens: Int?
     private var needsSeparator = false
+    /// Answer text since the last tool call; short notes like this get demoted when a tool follows.
+    private var segment = ""
+    /// Whether answer text was kept before the current segment (so it needs a separator).
+    private var needsSeparatorBeforeSegment = false
+    static let maxNoteLength = 280
     private var rateLimitReset: Date?
 
     mutating func consume(_ line: String) -> [AssistantEvent] {
@@ -328,6 +333,15 @@ struct StreamParser {
             let block = event["content_block"] as? [String: Any] ?? [:]
             switch block["type"] as? String {
             case "tool_use":
+                var events: [AssistantEvent] = []
+                let note = segment.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !note.isEmpty && note.count <= Self.maxNoteLength {
+                    events.append(.demoteText(segment))
+                    hasText = needsSeparatorBeforeSegment
+                } else if !note.isEmpty {
+                    needsSeparatorBeforeSegment = true
+                }
+                segment = ""
                 needsSeparator = hasText
                 let label: String
                 switch block["name"] as? String {
@@ -338,7 +352,7 @@ struct StreamParser {
                 case "Glob", "Grep": label = "Searching files…"
                 default: label = "Reading file…"
                 }
-                return [.activity(label)]
+                return events + [.activity(label)]
             case "thinking", "redacted_thinking":
                 var events: [AssistantEvent] = [.activity("Thinking…")]
                 if hasThinking { events.append(.thinkingDelta("\n\n")) }
@@ -367,6 +381,7 @@ struct StreamParser {
             if !hasText { events.append(.activity(nil)) }
             if needsSeparator { events.append(.textDelta("\n\n")); needsSeparator = false }
             hasText = true
+            segment += text
             events.append(.textDelta(text))
             return events
         default:
