@@ -3,6 +3,37 @@
     <channel>
         <title>Halo</title>
         <item>
+            <title>0.3.1</title>
+            <pubDate>Tue, 29 Dec 2026 12:56:03 +0530</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Job Hunt (beta) now finds the company's own application page when a job board blocks it, asks you for missing answers right on the card, searches more job sources, and reopens its Chrome window if you closed it.</p>
+]]></description>
+            <enclosure url="https://ask-halo.com/releases/Halo-0.3.1.zip" length="7080110" type="application/octet-stream" sparkle:edSignature="hfrry9QggrzGZaLtwxAxY7hdO7dC/SGVykeB4oSegljs+Ddlo2Ks8xb0G0iNqcP7JYibJmQDpMzEv9fD7dZlBQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://ask-halo.com/releases/Halo4-3.delta" sparkle:deltaFrom="3" length="329094" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976448" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="BRGOGpzwzcPa2677P2RnBLtkI+usHj/ToXx2EisQIF47tAwiphBF0EJP56vBSWEd3nkIltM5ryidE+r8ROXnBw=="/>
+                <enclosure url="https://ask-halo.com/releases/Halo4-2.delta" sparkle:deltaFrom="2" length="2908166" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976448" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XUnUY836ii+ClhIJDs9CAE2xi9yOlNlL99kQHXLKI/kbYVTl5NYOJiuYNn/cWTpTLX01QrSKjNbcqOysWgcEDg=="/>
+                <enclosure url="https://ask-halo.com/releases/Halo4-1.delta" sparkle:deltaFrom="1" length="2963922" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976240" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="r97Voap7bCNyrguDYkLU+dp8BQe+IEF7SCaH9/WGRQFkIWq4jTASX6BTo7EnBr6Hq9UBnwvfnKVVkuOIO/RuDw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
+            <title>0.3.0</title>
+            <pubDate>Fri, 25 Dec 2026 07:28:38 +0530</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Workflows (beta): Job Hunt finds roles that fit you, writes your answers and fills in the forms. You press Submit. Also new: a full screen button, and tables in replies no longer overlap.</p>
+]]></description>
+            <enclosure url="https://ask-halo.com/releases/Halo-0.3.0.zip" length="7032459" type="application/octet-stream" sparkle:edSignature="+39QF5xPXbfX9kXQLy+AU6Yi103PDKkrE7ddDWca4apc7pYomYFSuBeolyd5l3/4IIi4kEyZQexv5GvIT1dGAg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://ask-halo.com/releases/Halo3-2.delta" sparkle:deltaFrom="2" length="2862222" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976448" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="fgfseeCue7Ldluq17DHuVT+dGFyfDHLF4LUizTIRUDg7WVlDjQVNSfwrSK6avs+3uQwbC/dVw9mV5VpBQiKaDw=="/>
+                <enclosure url="https://ask-halo.com/releases/Halo3-1.delta" sparkle:deltaFrom="1" length="2919274" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976240" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Qa5PsWsGF0WGH9y7Mz/LBB6oxE67FF6re7Y4eE+Nv2Kt6x8kWvZO0ubxQKGakE8fdMdTHsl6XVp2mB+JHl0fCg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.2.0</title>
             <pubDate>Mon, 14 Dec 2026 13:30:42 +0530</pubDate>
             <sparkle:version>2</sparkle:version>
@@ -15,17 +46,6 @@
             <sparkle:deltas>
                 <enclosure url="https://ask-halo.com/releases/Halo2-1.delta" sparkle:deltaFrom="1" length="201298" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976240" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="b+cggm5IrH1F9KYhDQteQkkzYVtGVxxNLsUNV5JF5orK1booDjoba0owCqPReRzgSp9pyViFAr/ZN+fSbJlTDQ=="/>
             </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.1.0</title>
-            <pubDate>Sat, 12 Dec 2026 16:11:52 +0530</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>The first early-access build of Halo.</p>
-]]></description>
-            <enclosure url="https://ask-halo.com/releases/Halo-0.1.0.zip" length="2723839" type="application/octet-stream" sparkle:edSignature="FVwlRfenxqajNDSyQJqQlYaQ5m5rDD0zzTAvxwnByeQ1NUwYE2gUA220wXQ+Y03Gg6+1IeGU8oZ0X9R4I2QsDw=="/>
         </item>
     </channel>
 </rss>

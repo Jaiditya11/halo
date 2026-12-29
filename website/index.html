@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Halo · Your Claude, one shortcut away</title>
 <meta name="description" content="Halo is a floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app and get answers right where you are." />
-<link rel="icon" href="assets/favicon.png" />
-<link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="icon" href="/assets/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/icon.png" />
 <meta name="theme-color" content="#17110D" />
 <!-- Share previews (WhatsApp, iMessage, Slack, X). Absolute URLs are required by WhatsApp and iMessage -->
 <link rel="canonical" href="https://ask-halo.com/" />
 <!-- Lets Google show Halo as an app (name, price, OS) in search results -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Halo","operatingSystem":"macOS 14 or later","applicationCategory":"ProductivityApplication","description":"A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app to ask about what you're looking at.","url":"https://ask-halo.com/","image":"https://ask-halo.com/assets/og.png","downloadUrl":"https://ask-halo.com/Halo.dmg","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Halo","operatingSystem":"macOS 14 or later","applicationCategory":"ProductivityApplication","description":"A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space over any app to ask about what you're looking at.","url":"https://ask-halo.com/","image":"https://ask-halo.com/assets/og.png","downloadUrl":"https://ask-halo.com/Halo.dmg","softwareVersion":"0.3.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <!-- Analytics: Umami (cookieless). data-domains keeps local testing out of the stats. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="41da68eb-db3a-4e65-b3ea-9284a70a9f64" data-domains="ask-halo.com,www.ask-halo.com"></script>
@@ -29,14 +29,14 @@
 <meta name="twitter:title" content="Halo · Your Claude, one shortcut away" />
 <meta name="twitter:description" content="A floating Mac assistant that runs on your own Claude plan. Press ⌘⇧Space from any app." />
 <meta name="twitter:image" content="https://ask-halo.com/assets/og.png" />
-<link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="styles.css" />
+<link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
 
 <nav>
   <a class="brand" href="#top"><span class="ringmark"></span>Halo</a>
-  <div class="links"><a href="#how" data-nav="how">How it works</a><a href="#press" data-nav="press">Shortcut</a><a href="#plan" data-nav="plan">Your plan</a><a href="#story" data-nav="story">Story</a></div>
+  <div class="links"><a href="#how" data-nav="how">How it works</a><a href="#press" data-nav="press">Shortcut</a><a href="#workflows" data-nav="workflows">Workflows</a><a href="#plan" data-nav="plan">Your plan</a><a href="#story" data-nav="story">Story</a></div>
   <button class="pausebtn" id="pause" title="Pause the animations" aria-label="Pause the animations">❚❚</button>
   <a class="btn darkb" href="#download" data-umami-event="cta-click" data-umami-event-where="nav">Download for Mac</a>
 </nav>
@@ -291,8 +291,23 @@
     <div class="vidcard rv">
       <div><h2 class="mid">See it in under a minute.</h2><p class="body" style="margin-top:16px;">Three everyday questions, answered without leaving the app you're in.</p>
         <button class="btn darkb" id="playVid" data-umami-event="video-play" data-umami-event-where="features" style="margin-top:22px;">▶ Play the video</button></div>
-      <div class="thumb" id="thumb" style="background-image:url(assets/demo-poster.jpg)"></div>
+      <div class="thumb" id="thumb" style="background-image:url(/assets/demo-poster.jpg)"></div>
     </div>
+  </div>
+</section>
+
+<!-- =============== WORKFLOWS (each has its own page in website/workflow/) =============== -->
+<section class="sec wfs" id="workflows">
+  <div class="wrap">
+    <div class="wfs-head">
+      <div class="wfs-t"><h2 class="mid split">Workflows.</h2><span class="beta rv">Beta</span></div>
+      <p class="body rv d1">Bigger tasks that Halo's agents carry out step by step. One workflow is available right now, in beta.</p>
+    </div>
+    <a class="wfs-card rv" href="/workflow/job-hunt" data-umami-event="workflow-open" data-umami-event-which="job-hunt">
+      <span class="ringmark"></span>
+      <span class="t"><b>Job Hunt</b><span>Checks job posts, writes your answers and fills in the forms. You press Submit.</span></span>
+      <span class="go">See how it works <i aria-hidden="true">→</i></span>
+    </a>
   </div>
 </section>
 
@@ -380,7 +395,7 @@
   <h2 class="split">Little questions,<br/>answered where you are.</h2>
   <p class="body rv d1">Halo is a native Mac app. Download it, sign in with your Claude account, and press ⌘⇧Space.</p>
   <div class="ctas rv d2">
-    <a class="btn darkb" href="Halo.dmg" download id="dlBtn" data-umami-event="download-mac">Download for Mac <span class="arr">→</span></a>
+    <a class="btn darkb" href="/Halo.dmg" download id="dlBtn" data-umami-event="download-mac">Download for Mac <span class="arr">→</span></a>
     <button class="btn" style="background:#fff;" id="playVid2" data-umami-event="video-play" data-umami-event-where="download">▶ Watch the video</button>
   </div>
   <p class="small rv d2" style="margin-top:16px;">Free during early access · macOS 14+ · <a href="#install" style="text-decoration:underline;">First-time setup ↓</a></p>
@@ -436,8 +451,8 @@
 
 <footer><div class="wrap"><div style="display:flex;align-items:center;gap:10px;"><span class="ringmark" style="width:16px;height:16px;border-width:2.5px;"></span>Halo · macOS 14 or later</div><div>Halo is an independent app and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</div></div></footer>
 
-<div class="modal" id="modal"><button class="x" id="closeVid" aria-label="Close">×</button><video id="vid" src="assets/halo-demo.mp4" controls playsinline preload="none"></video></div>
+<div class="modal" id="modal"><button class="x" id="closeVid" aria-label="Close">×</button><video id="vid" src="/assets/halo-demo.mp4" controls playsinline preload="none"></video></div>
 
-<script src="app.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
