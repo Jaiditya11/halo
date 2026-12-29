@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Outfit"; src: url("../../website/assets/outfit.woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; } body { font-family: Outfit; font-weight: 300; -webkit-font-smoothing: antialiased; }
+.c { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #FFF6E9; color: #2A211B; }
+.c.d { background: #17110D; color: #FFF6E9; }
+h1 { font-weight: 300; letter-spacing: -.035em; line-height: 1; } p { line-height: 1.4; }
+.brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 450; }
+.ring { width: 34px; height: 34px; border-radius: 50%; border: 5px solid #F5C04E; box-shadow: 0 0 26px 5px rgba(247,188,62,.45), inset 0 0 8px rgba(244,174,52,.5); }
+.beta { border: 1.5px solid #C5701F; color: #A85A14; border-radius: 30px; padding: 3px 14px; font-size: 21px; font-weight: 500; } .d .beta { border-color: #F5C04E; color: #F5C04E; }
+.win { position: absolute; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 50px 110px rgba(0,0,0,.45); background: #201B17; }
+.shot { display: block; background-repeat: no-repeat; }
+.lights { position: absolute; display: flex; } .lights i { border-radius: 50%; }
+.url { font-size: 30px; font-weight: 400; }
+/* 1 */
+#a .glow { position: absolute; left: 50%; top: 330px; width: 1500px; height: 900px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(245,192,78,.30), transparent); }
+#a .t { position: absolute; left: 0; right: 0; top: 62px; text-align: center; } #a .brand { justify-content: center; } #a h1 { font-size: 116px; margin: 26px 0 20px; } #a p { font-size: 38px; color: #CDBFAE; }
+/* 2 */
+#b .t { position: absolute; left: 80px; top: 78px; right: 80px; display: flex; justify-content: space-between; align-items: flex-end; } #b h1 { font-size: 100px; } #b p { font-size: 34px; color: #6E6258; width: 510px; }
+/* 3 */
+#e { padding: 78px 80px; } #e h1 { font-size: 100px; margin-bottom: 46px; } .row { display: grid; grid-template-columns: 74px 300px 1fr; align-items: center; height: 142px; border-top: 1.5px solid rgba(42,33,27,.16); }
+.row b { font-weight: 300; font-size: 56px; letter-spacing: -.03em; } .row span { font-size: 36px; color: #5E5248; line-height: 1.25; } .row i { width: 30px; height: 30px; border-radius: 50%; background: #F5C04E; }
+/* 4 */
+#f .l { position: absolute; left: 80px; top: 92px; width: 700px; } #f h1 { font-size: 136px; } #f .l p { font-size: 38px; color: #CDBFAE; margin-top: 34px; } #f .url { position: absolute; left: 80px; bottom: 80px; color: #F5C04E; font-size: 38px; }
+.form { position: absolute; right: 80px; top: 92px; width: 640px; height: 716px; padding: 34px 40px; border-radius: 28px; background: #FBFAF7; color: #2A211B; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+.form h2 { font-weight: 450; font-size: 34px; letter-spacing: -.02em; } .form small { display: block; font-size: 24px; color: #6E6258; margin: 2px 0 18px; } .form label { display: block; font-size: 23px; font-weight: 450; margin-bottom: 8px; }
+.in { border: 1.5px solid rgba(42,33,27,.2); border-radius: 12px; padding: 13px 18px; font-size: 25px; line-height: 1.35; margin-bottom: 15px; } .chk { display: flex; gap: 14px; align-items: center; font-size: 24px; margin: 2px 0 20px; } .chk i { width: 28px; height: 28px; border: 2px solid #8A7D71; border-radius: 7px; }
+.sub { background: #F5C04E; border-radius: 14px; text-align: center; padding: 17px; font-size: 31px; font-weight: 500; box-shadow: 0 0 0 7px rgba(245,192,78,.3); }
+</style></head><body>
+<div class="c d" id="a"><div class="glow"></div><div class="t"><div class="brand"><span class="ring"></span>Halo</div><h1>Halo now has Workflows.</h1><p>First one: Job Hunt, in beta. Agents fill in job forms. You press Submit.</p></div>
+<div class="win" style="left:200px;top:410px;width:1200px;height:394px"><i class="shot" style="width:1200px;height:55px;background:url(run.png) 0 0/1200px auto"></i><i class="shot" style="width:1200px;height:100px;background:url(run.png) 0 -271px/1200px auto"></i><i class="shot" style="width:1200px;height:247px;background:url(run.png) 0 -553px/1200px auto"></i><div class="lights" style="left:18px;top:21px;gap:8px"><i style="width:12px;height:12px;background:#EC6A5E"></i><i style="width:12px;height:12px;background:#F5BF4F"></i><i style="width:12px;height:12px;background:#61C554"></i></div></div></div>
+<div class="c" id="b"><div class="t"><h1>Finds jobs<br>that fit you.</h1><p>It searches from your profile, or paste a link you found. Pick the ones you like and press Run.</p></div>
+<div class="win" style="left:80px;top:336px;width:1440px;height:600px"><i class="shot" style="width:1440px;height:65px;background:url(jobs.png) 0 0/1440px auto"></i><i class="shot" style="width:1440px;height:540px;background:url(jobs.png) 0 -166px/1440px auto"></i><div class="lights" style="left:22px;top:25px;gap:9px"><i style="width:15px;height:15px;background:#EC6A5E"></i><i style="width:15px;height:15px;background:#F5BF4F"></i><i style="width:15px;height:15px;background:#61C554"></i></div></div></div>
+<div class="c" id="e"><h1>Four agents. One job each.</h1>
+<div class="row"><i></i><b>Checker</b><span>Is the job still open, recent and a fit for you?</span></div>
+<div class="row"><i></i><b>Writer</b><span>Writes your answers, using only facts from your profile.</span></div>
+<div class="row"><i></i><b>Filler</b><span>Types them into the form and uploads your own resume.</span></div>
+<div class="row"><i></i><b>Verifier</b><span>Checks the finished form. Mistakes go back to be fixed.</span></div></div>
+<div class="c d" id="f"><div class="l"><h1>You press Submit.</h1><p>Agents stop at the last button. They don't submit, tick consent boxes or type passwords.</p></div><div class="url">ask-halo.com/workflow/job-hunt</div>
+<div class="form"><h2>Mobile Engineer</h2><small>Paper Kite · Remote</small><label>Name</label><div class="in">Sam Example</div><label>Why do you want to join?</label><div class="in">I shipped a React Native booking app used by 12 climbing gyms, and I like tools people open every day.</div><label>Resume</label><div class="in">Sam-Example-CV.pdf ✓</div><div class="chk"><i></i>I agree to the privacy policy</div><div class="sub">Submit application</div></div></div>
+</body></html>

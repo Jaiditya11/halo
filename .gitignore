@@ -9,3 +9,4 @@ Resources/AppIcon.iconset/
 website/Halo.dmg
 website/releases/*.zip
 website/releases/*.delta
+Resources/Workflows/guard/node_modules/

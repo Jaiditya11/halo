@@ -4,13 +4,16 @@ struct HeaderView: View {
     @ObservedObject var store: ConversationStore
     @ObservedObject var settings: SettingsStore
     var onHide: () -> Void = {}
+    var onFill: () -> Void = {}
 
     var body: some View {
         HStack(spacing: 6) {
-            HaloMark(size: 13)
-            Text("Halo")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.primary.opacity(0.9))
+            // In a very narrow window the name gives way to the buttons.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { HaloMark(size: 13); name }
+                HaloMark(size: 13)
+            }
+            .layoutPriority(1)
 
             Spacer(minLength: 4)
 
@@ -22,16 +25,42 @@ struct HeaderView: View {
             }
             UsageBadge(usage: store.usage) { store.toggle(.settings) }
             ModelMenu(settings: settings)
+            IconButton(systemName: "briefcase", help: "Workflows (⌘J)") { WorkflowWindowController.shared.openFromChat() }
+                .keyboardShortcut("j", modifiers: .command)
             IconButton(systemName: "clock.arrow.circlepath", help: "Chat history (⌘Y)") { store.toggle(.history) }
                 .keyboardShortcut("y", modifiers: .command)
             IconButton(systemName: "square.and.pencil", help: "New chat (⌘N)") { store.newChat() }
                 .keyboardShortcut("n", modifiers: .command)
+            IconButton(systemName: "arrow.up.left.and.arrow.down.right", help: "Full screen, or back (⌃⌘F)", action: onFill)
+                .keyboardShortcut("f", modifiers: [.command, .control])
             IconButton(systemName: "xmark", help: "Hide (Esc)", action: onHide)
         }
         .padding(.leading, 16)
         .padding(.trailing, 8)
         .frame(height: 40)
         .background(WindowDragArea())
+    }
+
+    private var name: some View {
+        Text("Halo")
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(.primary.opacity(0.9))
+            .fixedSize()
+    }
+}
+
+/// Marks a feature that is still in beta.
+struct BetaTag: View {
+    var body: some View {
+        Text("Beta")
+            .font(.system(size: 10, weight: .semibold))
+            .foregroundStyle(Theme.accent)
+            .padding(.horizontal, 6)
+            .frame(height: 16)
+            .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.55)))
+            .fixedSize()
+            .help("Workflows is in beta. Things may break or change.")
+            .accessibilityLabel("Beta")
     }
 }
 

@@ -1,0 +1,10 @@
+{
+  "name": "halo-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Halo's browser guard: the only way a workflow agent can touch a page.",
+  "main": "guard.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

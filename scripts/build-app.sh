@@ -14,6 +14,11 @@ cp "$BIN" "$APP/Contents/MacOS/Halo"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [[ -f Resources/AppIcon.icns ]] && cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 
+# Workflows: agent templates and the browser guard with its one dependency (not its tests).
+GUARD="Resources/Workflows/guard"
+[[ -d "$GUARD/node_modules" ]] || (cd "$GUARD" && npm ci --omit=dev)
+rsync -a --exclude '/Workflows/guard/test' --exclude '.DS_Store' Resources/Workflows "$APP/Contents/Resources/"
+
 # Update feed: HALO_SITE_URL=https://yourdomain.com → https://yourdomain.com/appcast.xml.
 # Without it, the placeholder stays and Halo simply doesn't check for updates.
 if [[ -n "${HALO_SITE_URL:-}" ]]; then

@@ -5,12 +5,13 @@ struct ChatView: View {
     @ObservedObject var store: ConversationStore
     @ObservedObject var settings: SettingsStore
     var onHide: () -> Void = {}
+    var onFill: () -> Void = {}
     @State private var draft = ""
     @State private var dropTargeted = false
 
     var body: some View {
         VStack(spacing: 0) {
-            HeaderView(store: store, settings: settings, onHide: onHide)
+            HeaderView(store: store, settings: settings, onHide: onHide, onFill: onFill)
             Divider().opacity(0.35)
 
             if store.messages.isEmpty {
@@ -128,6 +129,11 @@ private struct EmptyStateView: View {
             Text("⌘⇧Space to summon · Esc to hide")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
+            Button { WorkflowWindowController.shared.openFromChat() } label: {
+                Label("Workflows (beta): job applications", systemImage: "briefcase")
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            .padding(.top, 8)
             Spacer()
         }
         .frame(maxWidth: .infinity)

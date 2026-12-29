@@ -6,7 +6,7 @@ import Foundation
 /// tool use in its own UI (Claude Code's `--permission-prompt-tool stdio` host protocol).
 @MainActor
 final class ClaudeCodeClient: AssistantClient {
-    private static let basePrompt = """
+    nonisolated private static let basePrompt = """
     You are Halo, a fast AI assistant that floats on the user's Mac desktop. \
     Answer directly and concisely in Markdown; go into depth only when asked. \
     When the user attaches files, they are referenced by path in the message: read them with the Read tool before answering. \
@@ -15,7 +15,7 @@ final class ClaudeCodeClient: AssistantClient {
     (e.g. ~/Desktop is \(NSHomeDirectory())/Desktop) when the user names a location.
     """
 
-    private static func systemPrompt(for mode: PermissionMode) -> String {
+    nonisolated static func systemPrompt(for mode: PermissionMode) -> String {
         switch mode {
         case .readOnly:
             return basePrompt + " You cannot create or change files or run commands in this mode; if asked, " +
@@ -26,21 +26,23 @@ final class ClaudeCodeClient: AssistantClient {
         }
     }
 
-    static let fullTools = "Read,Write,Edit,Bash,Glob,Grep,WebFetch,WebSearch"
+    nonisolated static let fullTools = ["Read", "Write", "Edit", "Bash", "Glob", "Grep", "WebFetch", "WebSearch"]
+    /// How long a cancelled process gets to exit before it is killed.
+    nonisolated private static let killDelay: TimeInterval = 3
 
     // MARK: Pre-started process
 
     /// Everything that decides how `claude` is launched (the prompt is sent later over stdin).
     private struct LaunchConfig: Equatable {
         var model: String
-        var permissionMode: PermissionMode
+        var config: RunConfig
         var sessionID: String?
         var workingDirectory: String
         var claudePath: String?
 
         init(_ r: AssistantRequest) {
             model = r.model
-            permissionMode = r.permissionMode
+            config = r.config
             sessionID = r.sessionID
             workingDirectory = r.workingDirectory.path
             claudePath = r.claudePath
@@ -72,6 +74,8 @@ final class ClaudeCodeClient: AssistantClient {
     }
 
     private func takeWarm(matching request: AssistantRequest) -> Launched? {
+        // A run elsewhere (a workflow agent) leaves the chat's warm process alone.
+        if let warm, warm.config.workingDirectory != request.workingDirectory.path { return nil }
         defer { warm = nil }
         guard let warm, warm.config == LaunchConfig(request), warm.process.isRunning,
               Date().timeIntervalSince(warm.startedAt) < Self.warmMaxAge else {
@@ -89,7 +93,8 @@ final class ClaudeCodeClient: AssistantClient {
         process.executableURL = executable
         process.currentDirectoryURL = request.workingDirectory
         process.arguments = Self.arguments(for: request)
-        process.environment = Self.environment(cliDirectory: executable.deletingLastPathComponent().path)
+        process.environment = Self.environment(cliDirectory: executable.deletingLastPathComponent().path,
+                                               apiKey: request.config.apiKey)
 
         let stdin = Pipe(), stdout = Pipe(), stderr = Pipe()
         process.standardInput = stdin
@@ -119,15 +124,20 @@ final class ClaudeCodeClient: AssistantClient {
 
         return AsyncThrowingStream { continuation in
             continuation.onTermination = { _ in
-                if process.isRunning { process.terminate() }
+                guard process.isRunning else { return }
+                process.terminate()
+                DispatchQueue.global().asyncAfter(deadline: .now() + Self.killDelay) {
+                    if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+                }
             }
 
             // stdin stays open for permission answers until the turn's result arrives.
             let writer = StdinWriter(handle: launched.stdin.fileHandleForWriting)
             writer.send(["type": "user", "message": ["role": "user", "content": request.prompt]])
 
+            let forwardsToolEvents = request.config.forwardsToolEvents
             Task.detached {
-                var parser = StreamParser()
+                var parser = StreamParser(forwardsToolEvents: forwardsToolEvents)
                 do {
                     for try await line in stdout.fileHandleForReading.bytes.lines {
                         if let control = Self.controlEvent(line, writer: writer) {
@@ -159,7 +169,8 @@ final class ClaudeCodeClient: AssistantClient {
 
     // MARK: Invocation
 
-    private static func arguments(for request: AssistantRequest) -> [String] {
+    nonisolated static func arguments(for request: AssistantRequest) -> [String] {
+        let config = request.config
         var args = [
             "-p",
             "--output-format", "stream-json",
@@ -169,16 +180,29 @@ final class ClaudeCodeClient: AssistantClient {
             "--permission-prompt-tool", "stdio",
             "--model", request.model,
             // Isolation: none of the user's MCP servers, hooks, settings or commands.
-            "--tools", request.permissionMode == .readOnly ? "Read,WebFetch" : fullTools,
-            "--allowedTools", "WebFetch,WebSearch",
-            "--strict-mcp-config",
-            "--setting-sources", "project",
-            "--disable-slash-commands",
-            "--system-prompt", systemPrompt(for: request.permissionMode),
-            // Stream readable thinking summaries (otherwise thinking blocks arrive empty).
-            "--settings", #"{"showThinkingSummaries": true}"#,
+            "--tools", config.tools.joined(separator: ","),
         ]
-        if request.permissionMode == .auto {
+        if !config.allowedTools.isEmpty {
+            args += ["--allowedTools", config.allowedTools.joined(separator: ",")]
+        }
+        if let mcp = config.mcpConfig {
+            args += ["--mcp-config", mcp.path]
+        }
+        args += ["--strict-mcp-config", "--setting-sources", "project"]
+        if !config.slashCommandsEnabled {
+            args.append("--disable-slash-commands")
+        }
+        if let agent = config.agent {
+            args += ["--agent", agent]
+        }
+        if let prompt = config.systemPrompt {
+            args += ["--system-prompt", prompt]
+        }
+        // Stream readable thinking summaries (otherwise thinking blocks arrive empty).
+        // Workflow agents get their rules from Halo alone: the user's own CLAUDE.md files are about other work.
+        args += ["--settings", config.agent == nil ? #"{"showThinkingSummaries": true}"#
+                    : #"{"showThinkingSummaries": true, "claudeMdExcludes": ["**/CLAUDE.md", "**/CLAUDE.local.md", "**/.claude/rules/**"]}"#]
+        if config.permissionMode == .auto {
             args += ["--permission-mode", "auto"]
         }
         if let session = request.sessionID {
@@ -206,10 +230,14 @@ final class ClaudeCodeClient: AssistantClient {
             }
             let tool = request["tool_name"] as? String ?? "tool"
             let input = request["input"] as? [String: Any] ?? [:]
-            let prompt = PermissionPrompt(id: requestID, toolName: tool, input: input) { allow in
-                let answer: [String: Any] = allow
-                    ? ["behavior": "allow", "updatedInput": input]
-                    : ["behavior": "deny", "message": "The user declined this action in Halo."]
+            let prompt = PermissionPrompt(id: requestID, toolName: tool, input: input) { decision in
+                let answer: [String: Any]
+                switch decision {
+                case .allow:
+                    answer = ["behavior": "allow", "updatedInput": input]
+                case .deny(let reason):
+                    answer = ["behavior": "deny", "message": reason ?? "The user declined this action in Halo."]
+                }
                 writer.send(["type": "control_response",
                              "response": ["subtype": "success", "request_id": requestID, "response": answer]])
             }
@@ -223,10 +251,10 @@ final class ClaudeCodeClient: AssistantClient {
         }
     }
 
-    nonisolated static func environment(cliDirectory: String) -> [String: String] {
+    nonisolated static func environment(cliDirectory: String, apiKey: String? = nil) -> [String: String] {
         var env = ProcessInfo.processInfo.environment
-        // Use the signed-in Claude plan, never a stray API key.
-        env.removeValue(forKey: "ANTHROPIC_API_KEY")
+        // Use the signed-in Claude plan, never a stray API key; only one the run asks for.
+        env["ANTHROPIC_API_KEY"] = apiKey
         env.removeValue(forKey: "CLAUDECODE")
         let path = env["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin"
         env["PATH"] = "\(cliDirectory):/opt/homebrew/bin:/usr/local/bin:\(path)"
@@ -280,6 +308,14 @@ struct StreamParser {
     private var needsSeparatorBeforeSegment = false
     static let maxNoteLength = 280
     private var rateLimitReset: Date?
+    private let forwardsToolEvents: Bool
+    /// The API message now streaming, and its running token count.
+    private var messageID: String?
+    private var messageTokens = TokenCount()
+
+    init(forwardsToolEvents: Bool = false) {
+        self.forwardsToolEvents = forwardsToolEvents
+    }
 
     mutating func consume(_ line: String) -> [AssistantEvent] {
         guard let data = line.data(using: .utf8),
@@ -291,6 +327,8 @@ struct StreamParser {
             if json["subtype"] as? String == "init", let id = json["session_id"] as? String {
                 return [.session(id)]
             }
+        case "assistant", "user":
+            if forwardsToolEvents { return toolEvents(json["message"] as? [String: Any] ?? [:]) }
         case "stream_event":
             return handleStreamEvent(json["event"] as? [String: Any] ?? [:])
         case "rate_limit_event":
@@ -325,6 +363,40 @@ struct StreamParser {
             break
         }
         return []
+    }
+
+    /// message_start names the message and counts its input; message_delta updates the output.
+    /// Fields a later event omits keep their earlier value.
+    private mutating func tokenEvents(_ event: [String: Any], usage: [String: Any]) -> [AssistantEvent] {
+        if event["type"] as? String == "message_start" {
+            messageID = (event["message"] as? [String: Any])?["id"] as? String
+            messageTokens = TokenCount()
+        }
+        guard let messageID, !usage.isEmpty else { return [] }
+        if let input = usage["input_tokens"] as? Int {
+            messageTokens.input = input + (usage["cache_creation_input_tokens"] as? Int ?? 0)
+        }
+        if let cached = usage["cache_read_input_tokens"] as? Int { messageTokens.cached = cached }
+        if let output = usage["output_tokens"] as? Int { messageTokens.output = output }
+        return [.tokens(messageID: messageID, messageTokens)]
+    }
+
+    /// Tool calls and results, read from whole messages because their input is complete there.
+    private func toolEvents(_ message: [String: Any]) -> [AssistantEvent] {
+        let blocks = message["content"] as? [[String: Any]] ?? []
+        return blocks.compactMap { block -> AssistantEvent? in
+            switch block["type"] as? String {
+            case "tool_use":
+                let input = block["input"] as? [String: Any] ?? [:]
+                let keys = ["label", "url", "file_path", "query", "status", "verdict", "company", "ref"]
+                let summary = keys.lazy.compactMap { input[$0] as? String }.first ?? ""
+                return .toolUse(name: block["name"] as? String ?? "tool", summary: String(summary.prefix(160)))
+            case "tool_result":
+                return .toolResult(isError: block["is_error"] as? Bool ?? false)
+            default:
+                return nil
+            }
+        }
     }
 
     private mutating func handleStreamEvent(_ event: [String: Any]) -> [AssistantEvent] {
@@ -366,7 +438,7 @@ struct StreamParser {
             let keys = ["input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"]
             let total = keys.reduce(0) { $0 + ((usage[$1] as? Int) ?? 0) }
             if total > 0 { lastRequestTokens = total }
-            return []
+            return tokenEvents(event, usage: usage)
         case "content_block_delta":
             let delta = event["delta"] as? [String: Any] ?? [:]
             if delta["type"] as? String == "thinking_delta" {

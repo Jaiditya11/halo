@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job Hunt · A Halo workflow</title>
+<meta name="description" content="Halo's agents check job posts, write answers from your own experience and fill in the forms. You press Submit." />
+<link rel="icon" href="/assets/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/icon.png" />
+<meta name="theme-color" content="#17110D" />
+<!-- Share previews (WhatsApp, iMessage, Slack, X). Absolute URLs are required by WhatsApp and iMessage -->
+<link rel="canonical" href="https://ask-halo.com/workflow/job-hunt" />
+<!-- Analytics: Umami (cookieless). data-domains keeps local testing out of the stats. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="41da68eb-db3a-4e65-b3ea-9284a70a9f64" data-domains="ask-halo.com,www.ask-halo.com"></script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Halo" />
+<meta property="og:title" content="Job Hunt · A Halo workflow" />
+<meta property="og:description" content="Halo's agents check job posts, write answers from your own experience and fill in the forms. You press Submit." />
+<meta property="og:url" content="https://ask-halo.com/workflow/job-hunt" />
+<meta property="og:image" content="https://ask-halo.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Halo: a glowing gold ring and Lumi the little angel. Your Claude, one shortcut away." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Job Hunt · A Halo workflow" />
+<meta name="twitter:description" content="Halo's agents check job posts, write answers from your own experience and fill in the forms. You press Submit." />
+<meta name="twitter:image" content="https://ask-halo.com/assets/og.png" />
+<link rel="preload" href="/assets/outfit.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="/"><span class="ringmark"></span>Halo</a>
+  <div class="links"><a href="/#how">How it works</a><a href="/#workflows" class="on">Workflows</a><a href="/#plan">Your plan</a><a href="/#story">Story</a></div>
+  <button class="pausebtn" id="pause" title="Pause the animations" aria-label="Pause the animations"></button>
+  <a class="btn darkb" href="/#download" data-umami-event="cta-click" data-umami-event-where="nav-job-hunt">Download for Mac</a>
+</nav>
+
+<main class="sec wfp" id="top">
+  <div class="wrap">
+    <div class="wf-head">
+      <div>
+        <div class="k rv">Halo workflow</div>
+        <div class="wf-name rv"><span class="ringmark"></span>Job Hunt<span class="beta">Beta</span></div>
+        <h1 class="big split">Job forms, filled in. You press Submit.</h1>
+      </div>
+      <p class="body rv d1">Pick the jobs you like. Halo's agents check each posting, write answers from your own experience and fill in the form in a browser window you can watch.</p>
+    </div>
+    <button class="cmd wf-link rv" data-umami-event="copy-command" data-umami-event-which="workflow-job-hunt" data-copy="https://ask-halo.com/workflow/job-hunt" aria-label="Copy the link to Job Hunt"><code>ask-halo.com/workflow/job-hunt</code><span class="cp">Copy</span></button>
+    <div class="wf rv" aria-hidden="true">
+      <div class="wf-bar"><span class="r"></span><b>Workflows</b><i>Jobs</i><i class="on">Run</i><i>Applications</i><span class="stop">■ Stop all</span></div>
+      <div class="wf-use">
+        <div class="ubar"><div class="l"><span>5-hour limit</span><span>46%</span></div><div class="tr"><i style="--w:46%"></i></div></div>
+        <div class="ubar"><div class="l"><span>Weekly limit</span><span>31%</span></div><div class="tr"><i style="--w:31%"></i></div></div>
+      </div>
+      <div class="wf-card ready"><div><b>Tidewater AI</b><small>Backend Engineer</small></div><div class="wf-steps"><span class="ok">Check</span><span class="ok">Write</span><span class="ok">Fill</span><span class="ok">Verify</span></div><span class="go">Ready: you click Submit</span></div>
+      <div class="wf-card"><div><b>Paper Kite</b><small>Mobile Engineer</small></div><div class="wf-steps"><span class="ok">Check</span><span class="ok">Write</span><span class="on">Fill</span><span class="">Verify</span></div><span class="now">Filling in “Why do you want to join?”</span></div>
+      <div class="wf-card"><div><b>Orchard Labs</b><small>Founding Engineer</small></div><div class="wf-steps"><span class="ok">Check</span><span class="on">Write</span><span class="">Fill</span><span class="">Verify</span></div><span class="now">Writing answers</span></div>
+    </div>
+    <h2 class="mid split wf-h">From your resume to a finished form.</h2>
+    <div class="pairs">
+      <div class="pair rv">
+        <div class="mini" aria-hidden="true"><div class="hd"><span class="r"></span>Profile</div>
+          <div class="wf-form"><div><span>Name</span><i>Sam Example</i></div><div><span>Roles</span><i>Product Engineer, Mobile Engineer</i></div><div><span>Work</span><i>Papertrail Tools · Mar 2023 to now</i></div><div><span>Work</span><i>Fernway Apps · 2021 to 2023</i></div><div><span>Notice</span><i class="empty">You fill this one in</i></div></div>
+        </div>
+        <div><h3>1. Add your resume.</h3><p>Claude reads it and fills in your profile: contact details, work history, target roles and the things you've built. You check it, change what you like and add what a resume can't say, such as your notice period.</p></div>
+      </div>
+      <div class="pair rv d1">
+        <div class="mini" aria-hidden="true"><div class="hd"><span class="r"></span>Jobs</div>
+          <div class="wf-jobs"><div class="on"><b>Northwind Robotics</b><small>Product Engineer · Remote</small><em>✓</em></div><div class="on"><b>Lumen Ledger</b><small>Full Stack Developer · Berlin</small><em>✓</em></div><div><b>Paper Kite</b><small>Mobile Engineer · Remote</small></div></div>
+        </div>
+        <div><h3>2. Pick your jobs.</h3><p>Let Halo search the web for roles that fit, or paste a link you found. Everything lands on one board. Choose up to six and press Run.</p></div>
+      </div>
+      <div class="pair rv">
+        <div class="mini" aria-hidden="true"><div class="hd"><span class="r"></span>Paper Kite · Filling</div>
+          <div class="wf-q">Why do you want to join?</div>
+          <div class="wf-a">I shipped a React Native booking app used by 12 climbing gyms, and I like tools people open every day.</div>
+          <div class="wf-tick"><span>✓ From your profile</span><span>✓ Under 500 characters</span></div>
+        </div>
+        <div><h3>3. Agents do the typing.</h3><p>Up to four jobs run at the same time. Agents answer each question in your words, attach your resume and stop at the last button. Follow along in the browser, or carry on with your day.</p></div>
+      </div>
+      <div class="pair rv d1">
+        <div class="mini" aria-hidden="true"><div class="hd"><span class="r"></span>Ready for you</div>
+          <div class="wf-done"><b>Tidewater AI</b><small>First tick: I agree to the privacy policy</small><span>Submit application</span></div>
+        </div>
+        <div><h3>4. You submit.</h3><p>Halo tells you when a form is ready and takes you to its tab. Read it, tick any consent box and click Submit yourself. Then mark it submitted, and it's in your log.</p></div>
+      </div>
+    </div>
+
+    <h2 class="mid split wf-h">Four agents. One job each.</h2>
+    <p class="body rv">Each agent starts fresh and sees only what it needs, so the one checking the work isn't the one who wrote it.</p>
+    <dl class="wf-agents">
+      <div class="rv"><dt>Checker</dt><dd>Opens the posting. Is it still open, less than 30 days old and a fit for you? If not, it stops there and saves you the tokens.</dd><dd class="m">Haiku</dd></div>
+      <div class="rv"><dt>Writer</dt><dd>Drafts every answer from your own experience, in your style and within the form's limits, using only facts from your profile.</dd><dd class="m">Sonnet</dd></div>
+      <div class="rv"><dt>Filler</dt><dd>Types those answers into the form, picks the options and uploads your resume file exactly as you gave it.</dd><dd class="m">Haiku</dd></div>
+      <div class="rv"><dt>Verifier</dt><dd>Compares the finished form with your profile and the posting. If something is off, it goes back to be fixed.</dd><dd class="m">Sonnet</dd></div>
+    </dl>
+    <p class="small rv" style="margin-top:18px;">That's the Auto setting: a light model for simple steps, a stronger one for writing and checking. You can also use Haiku, Sonnet or Opus for everything.</p>
+
+    <div class="wf-two">
+      <div class="rv">
+        <h3>What agents can't do</h3>
+        <ul class="no">
+          <li>Press Submit, Apply or Send</li>
+          <li>Tick a consent or terms box</li>
+          <li>Type passwords, one-time codes or CAPTCHAs</li>
+          <li>Enter your date of birth, ID or bank details</li>
+          <li>Rewrite or replace your resume</li>
+          <li>Run commands on your Mac</li>
+        </ul>
+        <p>Halo checks the real button on the page before every click, so this doesn't depend on an agent behaving.</p>
+      </div>
+      <div class="rv d1">
+        <h3>What you control</h3>
+        <ul class="yes">
+          <li>Words, names and topics it must never mention</li>
+          <li>Roles, places and companies to look for or skip</li>
+          <li>How many agents run at once, and on which model</li>
+          <li>Stop one agent, or all of them, at any time</li>
+          <li>Resume later from where a job left off</li>
+          <li>Every answer, before anything is sent</li>
+        </ul>
+        <p>Halo shows tokens as they're used, warns you at every 5% of your Claude plan and starts no new agents past 80% unless you say so.</p>
+      </div>
+    </div>
+
+    <div class="wf-lim rv">
+      <div><b>10</b><span>applications a day, at most</span></div>
+      <div><b>5</b><span>emails drafted a day</span></div>
+      <div><b>1</b><span>application per company and role</span></div>
+      <div><b>30</b><span>days, the oldest a posting can be</span></div>
+    </div>
+    <p class="small rv" style="margin-top:18px;">The limits are there on purpose. A few good applications beat a hundred copies.</p>
+
+    <div class="wf-faq">
+      <h2 class="mid split">Good to know.</h2>
+      <div>
+        <details class="rv"><summary>What if a job wants an email instead of a form?</summary><p>Halo writes the email and saves it as a draft in your Gmail. It only uses an address printed on a public page, never a guessed one. You press Send.</p></details>
+        <details class="rv"><summary>What if a site asks me to sign in?</summary><p>Halo stops that job and tells you. Sign in yourself in Halo's browser window, then press Continue. It keeps its own browser profile, separate from your everyday Chrome.</p></details>
+        <details class="rv"><summary>Where does my information go?</summary><p>Your profile, resume, answers and job list are stored on your Mac. What agents read is sent to Claude through your own account, and what they type goes into the job site's form.</p></details>
+        <details class="rv"><summary>Does it work with every job site?</summary><p>No. It doesn't use LinkedIn, and some sites block automated browsers or build forms it can't read. When it gets stuck, it says why and leaves the tab open for you to finish.</p></details>
+        <details class="rv"><summary>What does beta mean here?</summary><p>Job Hunt is new and still being tested, so expect rough edges. Read every form before you submit it.</p></details>
+        <details class="rv"><summary>What do I need?</summary><p>Halo on macOS 14 or later, a Claude Pro or Max plan with Claude Code signed in, Google Chrome, and Node 20 or later.</p></details>
+      </div>
+    </div>
+    <div class="wf-end rv">
+      <h2 class="mid">Try Job Hunt.</h2>
+      <a class="btn darkb" href="/#download" data-umami-event="cta-click" data-umami-event-where="job-hunt">Download for Mac</a>
+      <a class="back" href="/#workflows">All workflows</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><div style="display:flex;align-items:center;gap:10px;"><span class="ringmark" style="width:16px;height:16px;border-width:2.5px;"></span>Halo · macOS 14 or later</div><div>Halo is an independent app and is not affiliated with Anthropic. Claude is a trademark of Anthropic.</div></div></footer>
+
+<script src="/workflow.js"></script>
+</body>
+</html>

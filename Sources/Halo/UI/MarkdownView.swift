@@ -398,9 +398,28 @@ struct TableView: View {
     }
 
     private func cell(_ text: String) -> some View {
-        InlineText(text)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .frame(maxWidth: 260, alignment: .leading)
+        TableCellLayout(maxWidth: 260) {
+            InlineText(text)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+        }
+    }
+}
+
+/// Caps a cell's width and reports the height its text needs once wrapped at that width.
+/// `.frame(maxWidth:)` can't: in a horizontal scroll view it reports the one-line height, so rows overlap.
+private struct TableCellLayout: Layout {
+    let maxWidth: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let cell = subviews.first else { return .zero }
+        let natural = min(cell.sizeThatFits(.unspecified).width.rounded(.up), maxWidth)
+        // Fill the column when it is wider, so the header background has no gaps.
+        let width = min(max(proposal.width ?? natural, natural), maxWidth)
+        return CGSize(width: width, height: cell.sizeThatFits(.init(width: width, height: nil)).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: .init(width: bounds.width, height: nil))
     }
 }

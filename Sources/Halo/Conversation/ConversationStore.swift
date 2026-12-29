@@ -128,6 +128,7 @@ final class ConversationStore: ObservableObject {
                     case .permissionCancelled(let id): self.permissionQueue.removeAll { $0.id == id }
                     case .usage(let usage): self.record(usage)
                     case .context(let context): self.context = context
+                    case .toolUse, .toolResult, .tokens: break // workflow runs only
                     }
                 }
             } catch AssistantError.sessionLost where canRetry && turn == self.generation {
@@ -220,7 +221,7 @@ final class ConversationStore: ObservableObject {
             model: settings.model,
             workingDirectory: SettingsStore.workspaceURL,
             claudePath: settings.claudePathOverride,
-            permissionMode: settings.permissionMode
+            config: .chat(settings.permissionMode)
         )
     }
 
@@ -282,7 +283,7 @@ final class ConversationStore: ObservableObject {
 
     private func receive(_ prompt: PermissionPrompt) {
         if alwaysAllowedTools.contains(prompt.toolName) {
-            prompt.reply(true)
+            prompt.reply(.allow)
             return
         }
         permissionQueue.append(prompt)
@@ -292,13 +293,13 @@ final class ConversationStore: ObservableObject {
     func answer(_ prompt: PermissionPrompt, allow: Bool, always: Bool = false) {
         permissionQueue.removeAll { $0.id == prompt.id }
         if always { alwaysAllowedTools.insert(prompt.toolName) }
-        prompt.reply(allow)
+        prompt.reply(allow ? .allow : .deny(nil))
         if permissionQueue.isEmpty, isStreaming { activity = allow ? "Working…" : "Thinking…" }
         // Approvals given via "always" also clear matching queued prompts.
         if always {
             let matching = permissionQueue.filter { $0.toolName == prompt.toolName }
             permissionQueue.removeAll { $0.toolName == prompt.toolName }
-            matching.forEach { $0.reply(true) }
+            matching.forEach { $0.reply(.allow) }
         }
     }
 

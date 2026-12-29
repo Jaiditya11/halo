@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/Halo.dmg", "/api/*"],
+  "include": ["/", "/Halo.dmg", "/api/*", "/workflow/*"],
   "exclude": []
 }

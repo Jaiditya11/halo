@@ -17,6 +17,7 @@ let package = Package(
                 // Sparkle.framework is embedded in Halo.app/Contents/Frameworks by scripts/build-app.sh.
                 .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"]),
             ]
-        )
+        ),
+        .testTarget(name: "HaloTests", dependencies: ["Halo"], path: "Tests/HaloTests")
     ]
 )

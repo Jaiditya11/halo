@@ -10,7 +10,37 @@ struct AssistantRequest {
     var workingDirectory: URL
     /// Optional explicit path to the backend executable.
     var claudePath: String?
-    var permissionMode: PermissionMode = .ask
+    var config: RunConfig = .chat(.ask)
+}
+
+/// Everything about how `claude` is launched that differs between chat and workflow agents.
+struct RunConfig: Equatable {
+    /// Built-in tools Claude has at all (--tools).
+    var tools: [String]
+    /// Tools that run without asking (--allowedTools).
+    var allowedTools: [String]
+    /// --mcp-config; --strict-mcp-config is always passed.
+    var mcpConfig: URL?
+    var agent: String?
+    var systemPrompt: String?
+    var slashCommandsEnabled: Bool
+    var permissionMode: PermissionMode
+    /// nil uses the signed-in Claude plan.
+    var apiKey: String?
+    /// Emit .toolUse and .toolResult events.
+    var forwardsToolEvents: Bool
+
+    static func chat(_ mode: PermissionMode) -> RunConfig {
+        RunConfig(tools: mode == .readOnly ? ["Read", "WebFetch"] : ClaudeCodeClient.fullTools,
+                  allowedTools: ["WebFetch", "WebSearch"],
+                  mcpConfig: nil,
+                  agent: nil,
+                  systemPrompt: ClaudeCodeClient.systemPrompt(for: mode),
+                  slashCommandsEnabled: false,
+                  permissionMode: mode,
+                  apiKey: nil,
+                  forwardsToolEvents: false)
+    }
 }
 
 enum AssistantEvent {
@@ -31,6 +61,11 @@ enum AssistantEvent {
     case usage(PlanUsage)
     /// A pending request was withdrawn by Claude Code.
     case permissionCancelled(id: String)
+    /// A tool call and its outcome; only when the run forwards tool events.
+    case toolUse(name: String, summary: String)
+    case toolResult(isError: Bool)
+    /// Running count for one API message: replace by id, then sum.
+    case tokens(messageID: String, TokenCount)
 }
 
 enum AssistantError: LocalizedError {

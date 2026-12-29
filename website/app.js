@@ -385,7 +385,7 @@
     seen.add(e.target.id); reachIO.unobserve(e.target);
     track("reached-section", { section: e.target.id });
   }), { rootMargin: "0px 0px -40% 0px" });   // counts once the section's top passes 60% of the screen (works for tall pinned sections)
-  ["how", "press", "plan", "story", "download", "install"].forEach((id) => { const el = document.getElementById(id); if (el) reachIO.observe(el); });
+  ["how", "press", "workflows", "plan", "story", "download", "install"].forEach((id) => { const el = document.getElementById(id); if (el) reachIO.observe(el); });
   let maxDepth = 0;
   addEventListener("scroll", () => {
     const d = Math.floor(((scrollY + innerHeight) / document.documentElement.scrollHeight) * 4) * 25;

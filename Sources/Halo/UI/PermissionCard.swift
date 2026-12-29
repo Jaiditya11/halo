@@ -4,6 +4,8 @@ import SwiftUI
 struct PermissionCard: View {
     let prompt: PermissionPrompt
     let remaining: Int
+    /// Workflow agents are approved one action at a time.
+    var allowsAlways = true
     let answer: (_ allow: Bool, _ always: Bool) -> Void
 
     private var icon: String {
@@ -53,10 +55,12 @@ struct PermissionCard: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Always allow") { answer(true, true) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .help("Allow \(prompt.toolName) for the rest of this chat")
+                if allowsAlways {
+                    Button("Always allow") { answer(true, true) }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.secondary)
+                        .help("Allow \(prompt.toolName) for the rest of this chat")
+                }
                 Button { answer(true, false) } label: {
                     Text("Allow")
                         .font(.system(size: 12, weight: .semibold))

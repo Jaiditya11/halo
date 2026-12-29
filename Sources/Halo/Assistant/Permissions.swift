@@ -22,6 +22,12 @@ enum PermissionMode: String, CaseIterable, Identifiable {
     }
 }
 
+/// The user's answer to a PermissionPrompt. A deny message tells Claude why.
+enum PermissionDecision {
+    case allow
+    case deny(String?)
+}
+
 /// An action Claude Code wants to take, waiting for the user's answer.
 struct PermissionPrompt: Identifiable {
     let id: String
@@ -29,12 +35,14 @@ struct PermissionPrompt: Identifiable {
     let title: String
     let detail: String?
     let note: String?
-    /// allow, optional deny message.
-    let reply: (Bool) -> Void
+    /// The tool call's arguments, as Claude sent them.
+    var input: [String: Any]
+    let reply: (PermissionDecision) -> Void
 
-    init(id: String, toolName: String, input: [String: Any], reply: @escaping (Bool) -> Void) {
+    init(id: String, toolName: String, input: [String: Any], reply: @escaping (PermissionDecision) -> Void) {
         self.id = id
         self.toolName = toolName
+        self.input = input
         self.reply = reply
 
         let path = (input["file_path"] as? String ?? input["path"] as? String).map(Self.abbreviate)
@@ -66,6 +74,10 @@ struct PermissionPrompt: Identifiable {
         case "WebSearch":
             title = "Search the web"
             detail = input["query"] as? String
+            note = nil
+        case "mcp__halo__click_with_approval":
+            title = "Click a button on the page"
+            detail = input["label"] as? String
             note = nil
         default:
             title = "Use \(toolName)"

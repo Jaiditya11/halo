@@ -25,7 +25,8 @@ final class PanelController {
         material.maskImage = Self.roundedMask(radius: Theme.windowRadius)
 
         var hideAction: () -> Void = {}
-        let hosting = NSHostingView(rootView: ChatView(store: store, settings: settings, onHide: { hideAction() }))
+        var fillAction: () -> Void = {}
+        let hosting = NSHostingView(rootView: ChatView(store: store, settings: settings, onHide: { hideAction() }, onFill: { fillAction() }))
         hosting.sizingOptions = [] // the window decides its size, not SwiftUI
         hosting.translatesAutoresizingMaskIntoConstraints = false
         material.addSubview(hosting)
@@ -48,6 +49,7 @@ final class PanelController {
             self?.hide()
         }
         hideAction = { [weak self] in self?.hide() }
+        fillAction = { [weak self] in self?.toggleFill() }
     }
 
     var isShown: Bool { panel.isVisible && panel.alphaValue > 0 }
@@ -77,7 +79,8 @@ final class PanelController {
         store.panelDidShow()
     }
 
-    func hide() {
+    /// `then` runs instead of handing focus back, e.g. to open another Halo window.
+    func hide(then: (() -> Void)? = nil) {
         NSAnimationContext.runAnimationGroup({ ctx in
             ctx.duration = 0.1
             ctx.timingFunction = CAMediaTimingFunction(name: .easeIn)
@@ -86,7 +89,7 @@ final class PanelController {
             MainActor.assumeIsolated {
                 self?.panel.orderOut(nil)
                 self?.store.panelDidHide()
-                NSApp.hide(nil) // returns focus to the app the user was in
+                if let then { then() } else { NSApp.hide(nil) } // hiding returns focus to the app the user was in
             }
         })
     }
@@ -107,6 +110,24 @@ final class PanelController {
         image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
         image.resizingMode = .stretch
         return image
+    }
+
+    /// Fills the screen below the menu bar, or goes back to the size it had before.
+    func toggleFill() {
+        guard let screen = panel.screen ?? NSScreen.main else { return }
+        let full = screen.visibleFrame, frame = panel.frame, key = "HaloPanelFrameBeforeFill"
+        // A point of slack: the system may round a window's frame.
+        let isFull = abs(frame.width - full.width) < 2 && abs(frame.height - full.height) < 2
+        if isFull {
+            let before = NSRectFromString(UserDefaults.standard.string(forKey: key) ?? "")
+            let usable = before.width >= panel.minSize.width && screen.visibleFrame.intersects(before)
+            let size = NSSize(width: 480, height: 560)
+            panel.setFrame(usable ? before : NSRect(x: full.midX - size.width / 2, y: full.midY - size.height / 2,
+                                                   width: size.width, height: size.height), display: true, animate: true)
+        } else {
+            UserDefaults.standard.set(NSStringFromRect(frame), forKey: key)
+            panel.setFrame(full, display: true, animate: true)
+        }
     }
 
     /// If the saved frame is on a display that's gone, recentre.
